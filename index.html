@@ -1,0 +1,500 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Dolcethel ERP</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff7fb;--sf:#fff;--tx:#4a3443;--mu:#8d7a86;--ac:#a85a8c;--bd:#f3dfea;--ok:#3f8a69;--wa:#b9782a;--er:#cc5a6f;--pk:#f7cfe2;--pkt:#5b2a49;--th:#fdeef6;--c1:#ffeaf3;--c2:#e6f6ee;--c3:#ece6fa;--c4:#fff0e3;--c5:#e4f1fb;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1f2a;--sf:#352835;--tx:#fbeef6;--mu:#c9b0c1;--ac:#f2a9cf;--bd:#4d3a4b;--ok:#8fe0b8;--wa:#ffd08a;--er:#ff9aab;--pk:#6b3f5c;--pkt:#ffe6f2;--th:#3f2f3e;--c1:#4a3345;--c2:#2f4440;--c3:#3d3652;--c4:#4a3b34;--c5:#2f4150;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:12px}
+h1{font-size:18px;margin:0 0 8px;color:var(--ac)}h2{font-size:15px;margin:14px 0 6px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}nav button{white-space:nowrap}
+button,select,input,textarea{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}button.on,button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.c{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:10px}
+.c b{display:block;font-size:18px}.c span,.mu{color:var(--mu);font-size:12px}
+.w{overflow-x:auto;background:var(--sf);border:1px solid var(--bd);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}th{font-size:12px;color:var(--mu);position:sticky;top:0;background:var(--sf)}td.n,th.n{text-align:right}
+.ok{color:var(--ok)}.wa{color:var(--wa)}.er{color:var(--er)}.tg{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--bd);font-size:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}label{display:block;font-size:12px;color:var(--mu)}label input,label select,label textarea{width:100%;margin-top:2px}
+.bar{height:14px;background:var(--ac);border-radius:4px}td input{width:90px;padding:3px 6px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+button{border-radius:10px}button:hover{background:var(--th)}
+button.on,button.pri{background:var(--pk);color:var(--pkt);border-color:var(--pk);font-weight:600}button.on:hover,button.pri:hover{filter:brightness(.97);background:var(--pk)}
+h1{font-size:20px}.c{border-radius:14px;border-color:transparent;box-shadow:0 1px 3px rgba(168,90,140,.10)}
+.k .c:nth-child(5n+1){background:var(--c1)}.k .c:nth-child(5n+2){background:var(--c2)}.k .c:nth-child(5n+3){background:var(--c3)}.k .c:nth-child(5n+4){background:var(--c4)}.k .c:nth-child(5n+5){background:var(--c5)}
+.w{border-radius:14px}th{background:var(--th)}tr:nth-child(even) td{background:color-mix(in srgb,var(--th) 45%,transparent)}
+.bar{background:linear-gradient(90deg,#f4a9c8,#c9b6f0);border-radius:7px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pk);border-color:var(--ac)}
+</style></head><body>
+<h1>🍰 Dolcethel · ERP interno</h1><div id="nubeEst" style="font-size:12px;margin:-4px 0 6px"></div><nav id="nav"></nav><input type="file" id="fi" accept=".xlsx" hidden onchange="imp(this.files[0]);this.value=''"><div id="al"></div><div id="v"></div><input type="file" id="fj" accept=".json" hidden onchange="impJ(this.files[0]);this.value=''"><div class="row" id="bk" style="margin-top:14px"><span class="mu">Respaldo:</span><button onclick="expJ()">⬇ Respaldo (JSON)</button><button onclick="document.getElementById('fj').click()">⬆ Restaurar (JSON)</button><button onclick="exp()">⬇ Respaldo (Excel)</button><button onclick="document.getElementById('fi').click()">⬆ Restaurar (Excel)</button></div>
+<script>window.DOLCE_NUBE={"url": "https://ovufbfscbobamoaxybfr.supabase.co", "key": "sb_publishable_PG6ZFj4sQpYF_AxskM8Dng_NmHOqU44"};</script>
+<script>
+/* ===== Dolcethel · capa de nube (Supabase vía funciones con código de acceso) ===== */
+const CLOUD = (() => {
+  const CFG = window.DOLCE_NUBE;                // {url, key}  (clave publicable: es pública por diseño)
+  const KEYS = ['px', 'st', 'fd', 'pp', 'yl', 'cf', 'cfv', 'cp', 'um'];   // ajustes compartidos
+  const SUB = ['px', 'st', 'fd', 'pp', 'yl'];                             // se guardan entrada por entrada
+  const CERR = ['perdido', 'devuelto', 'no_retiro', 'potencial'];
+  const LK = 'dolce_token', LH = 'dolce_nube_hasta', LS = 'dolce_nube_snap';
+  let token = localStorage.getItem(LK), hasta = localStorage.getItem(LH), snap = {};
+  try { snap = JSON.parse(localStorage.getItem(LS) || '{}') } catch (e) { snap = {} }
+  let primera = false, busy = false, again = false, timer = null, pendRender = false, estadoTxt = '';
+  const J = x => JSON.stringify(x === undefined ? null : x);
+  const clone = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x));
+  const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
+  const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = crypto.getRandomValues(new Uint8Array(1))[0] & 15; return (c == 'x' ? r : (r & 3 | 8)).toString(16) }));
+
+  async function rpc(fn, args) {
+    const r = await fetch(CFG.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: CFG.key, Authorization: 'Bearer ' + CFG.key, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+    const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null } catch (e) { }
+    if (!r.ok) { const e = new Error((j && j.message) || ('Error ' + r.status)); e.code = j && j.code; throw e }
+    return j;
+  }
+  function est(t, cls) { estadoTxt = t; const el = document.getElementById('nubeEst'); if (el) el.innerHTML = '<span class="' + (cls || 'mu') + '">' + t + '</span>' }
+  function guardarLocal() { try { localStorage.setItem('dolce_v1', JSON.stringify(S)); localStorage.setItem(LS, JSON.stringify(snap)); if (hasta) localStorage.setItem(LH, hasta) } catch (e) { } }
+
+  /* ---- mapeo base <-> app ---- */
+  function rowToOrd(r) {
+    const items = (r.items || []).map(i => ({ p: i.p, n: i.n || 0, q: i.q || 1, t: Number(i.t) || 0, dec: i.dec || undefined, det: i.det || undefined }));
+    const pagos = r.pagos || [];
+    const pagado = pagos.reduce((s, g) => s + Number(g.monto), 0), sen = pagos.filter(g => g.tipo === 'sena').reduce((s, g) => s + Number(g.monto), 0);
+    const t = Number(r.total) || 0, dir = [r.calle, r.nro, r.zona, r.referencias].map(x => x || '').join(' · ');
+    return {
+      uid: r.id, id: r.id, ck: r.clave_envio, num: r.numero, d: r.fecha_pedido, mh: r.mes_hoja || undefined,
+      cli: r.cliente || '', tel: r.telefono || '', p: items.length > 1 ? 'Varios productos' : (items[0] ? items[0].p : 'Sin especificar'),
+      n: items.length === 1 ? items[0].n : 0, q: items.reduce((s, x) => s + x.q, 0) || 1, t,
+      a: r.pago_desconocido ? 0 : Math.max(0, t - pagado), e: r.fecha_entrega || '', h: r.hora_entrega ? String(r.hora_entrega).slice(0, 5) : '',
+      dir: /^( · )+$/.test(dir) || dir === ' ·  ·  · ' ? '' : dir, fp: r.forma_pago || (pagos.find(g => g.forma) || {}).forma || 'Efectivo', sen,
+      items, mod: r.modalidad || 'Retiro', obs: r.observaciones || '', env: Number(r.envio) || undefined,
+      done: r.estado === 'entregado' || CERR.includes(r.estado), ok: r.estado !== 'cancelado', estado: r.estado, pd: !!r.pago_desconocido,
+      desc: r.descuento_stock || {}, rev: !!r.revisar, _sync: true,
+    };
+  }
+  function estadoDe(o) {
+    if (o.anulado || o.ok === false) return 'cancelado';
+    if (o.done) return CERR.includes(o.estado) ? o.estado : 'entregado';
+    return 'pendiente';
+  }
+  function payload(o) {
+    const pr = (o.dir || '').split(' · ');
+    const items = (o.items && o.items.length ? o.items : [{ p: o.p, n: o.n, q: o.q, t: o.t }]).map(i => ({ p: i.p, n: i.n || null, q: i.q || 1, t: i.t || 0, dec: i.dec || null, det: i.det || null }));
+    return {
+      id: o.uid || null, clave_envio: o.ck || null, cliente: o.cli, telefono: o.tel || null, fecha_pedido: o.d || null,
+      fecha_entrega: o.e || null, hora_entrega: o.h || null, modalidad: o.mod || 'Retiro',
+      calle: pr[0] || null, nro: pr[1] || null, zona: pr[2] || null, referencias: pr[3] || null, envio: o.env || 0,
+      total: o.t || 0, sena: o.sen || 0, forma_pago: o.fp || null, observaciones: o.obs || null,
+      descuento_stock: o.desc || {}, estado: estadoDe(o), items,
+    };
+  }
+
+  /* ---- subida de cambios locales ---- */
+  async function flush() {
+    if (!token) return;
+    if (busy) { again = true; return }
+    busy = true; let subio = false;
+    try {
+      for (const o of S.orders.filter(o => o._sync === false)) {
+        if (!o.ck && !o.uid) o.ck = uuid();
+        const p = payload(o), pj = J(p);
+        const r = await rpc('guardar_pedido', { p_token: token, p });
+        o.uid = r.id; o.num = r.numero; if (!o.id || typeof o.id === 'number') o.id = r.id;
+        if (J(payload(o)) === J({ ...p, id: r.id }) || J(payload(o)) === pj) o._sync = true;
+        subio = true;
+      }
+      for (const k of KEYS) {
+        const cur = S[k], prev = snap[k];
+        if (J(cur) === J(prev)) continue;
+        if (SUB.includes(k) && isObj(cur) && isObj(prev)) {
+          for (const s of new Set([...Object.keys(cur), ...Object.keys(prev)]))
+            if (J(cur[s]) !== J(prev[s])) await rpc('guardar_ajuste_sub', { p_token: token, p_clave: k, p_sub: s, p_valor: cur[s] === undefined ? null : cur[s] });
+        } else await rpc('guardar_ajuste', { p_token: token, p_clave: k, p_valor: cur === undefined ? null : cur });
+        snap[k] = clone(cur); subio = true;
+      }
+      guardarLocal();
+      est(S.orders.some(o => o._sync === false) ? '☁ guardando…' : '☁ guardado en la nube', 'ok');
+    } catch (e) {
+      if (e.code === '28000') return salir('Tu acceso venció. Ingresá el código de nuevo.');
+      est('⚠ sin conexión: los cambios quedan en este equipo y se suben solos', 'wa');
+      clearTimeout(timer); timer = setTimeout(flush, 15000);
+    } finally {
+      busy = false;
+      if (again) { again = false; flush() }
+    }
+    if (subio) setTimeout(traer, 300);
+  }
+
+  /* ---- bajada de cambios (de los demás) ---- */
+  async function traer(completo) {
+    if (!token || busy) return;
+    try {
+      const d = await rpc('datos', { p_token: token, p_desde: completo ? null : hasta });
+      let cambio = false;
+      if (d.completo) {
+        const loc = S.orders.filter(o => o._sync === false && !o.uid);
+        const edit = new Map(S.orders.filter(o => o._sync === false && o.uid).map(o => [o.uid, o]));
+        S.orders = d.pedidos.map(r => edit.get(r.id) || rowToOrd(r)).concat(loc); cambio = true;
+      } else {
+        const idx = new Map(S.orders.map((o, i) => [o.uid, i]));
+        for (const r of d.pedidos) {
+          const i = idx.get(r.id), o = rowToOrd(r);
+          if (i === undefined) {
+            const j = S.orders.findIndex(x => x.ck && x.ck === r.clave_envio);   // pedido propio recién subido
+            if (j >= 0) { if (S.orders[j]._sync !== false) S.orders[j] = o } else S.orders.push(o);
+            cambio = true;
+          } else if (S.orders[i]._sync !== false && J(S.orders[i]) !== J(o)) { S.orders[i] = o; cambio = true }
+        }
+      }
+      if (d.ajustes) {
+        for (const k of KEYS) {
+          const v = d.ajustes[k];
+          if (primera) {                                   // equipo nuevo: manda lo de la nube; lo que la nube no tiene, se sube desde acá
+            if (v !== undefined) { if (J(v) !== J(S[k])) cambio = true; S[k] = clone(v); snap[k] = clone(v) }
+            continue;
+          }
+          if (J(S[k]) !== J(snap[k])) continue;            // hay un cambio local sin subir: gana el local
+          if (J(v) !== J(S[k])) { if (v === undefined) delete S[k]; else S[k] = clone(v); cambio = true }
+          snap[k] = clone(v);
+        }
+        if (!S.px) S.px = {}; if (!S.st) S.st = {};
+        if (primera) { primera = false; setTimeout(flush, 500) }
+      }
+      hasta = d.hasta; guardarLocal();
+      if (!estadoTxt.startsWith('☁ guardando')) est('☁ conectado · ' + new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }), 'ok');
+      if (cambio || pendRender) render();
+    } catch (e) {
+      if (e.code === '28000') return salir('Tu acceso venció. Ingresá el código de nuevo.');
+      est('⚠ sin conexión (mostrando lo último guardado en este equipo)', 'wa');
+    }
+  }
+  function render() {
+    const a = document.activeElement, escribiendo = a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && a.id !== 'pq' && a.id !== 'q';
+    if (tab === 7 || escribiendo) { pendRender = true; return }    // no interrumpe a quien está cargando
+    pendRender = false; calc(); go();
+  }
+
+  /* ---- acceso ---- */
+  function pantallaCodigo(msg) {
+    document.getElementById('nav').innerHTML = ''; document.getElementById('bk').style.display = 'none';
+    document.getElementById('v').innerHTML = '<div class="c" style="max-width:340px;margin:30px auto"><b>Dolcethel · ingresá el código</b>' +
+      (msg ? '<p class="er">' + esc(msg) + '</p>' : '<p class="mu">Se pide una sola vez en cada equipo.</p>') +
+      '<input id="cod" type="password" inputmode="numeric" autocomplete="off" maxlength="12" style="font-size:20px;letter-spacing:6px;text-align:center" onkeydown="if(event.key==\'Enter\')CLOUD.entrar()">' +
+      '<div class="row"><button class="pri" onclick="CLOUD.entrar()">Entrar</button></div></div>';
+    setTimeout(() => { const c = document.getElementById('cod'); if (c) c.focus() }, 50);
+  }
+  async function entrar() {
+    const c = document.getElementById('cod'); const v = c ? c.value.trim() : '';
+    if (!v) return;
+    try {
+      const r = await rpc('entrar', { p_codigo: v });
+      if (!r || !r.ok) return pantallaCodigo((r && r.error) || 'Código incorrecto.');
+      token = r.token; localStorage.setItem(LK, token); hasta = null; snap = {}; primera = true;
+      try { if (!localStorage.getItem('dolce_v1_antes_nube')) localStorage.setItem('dolce_v1_antes_nube', JSON.stringify(S)) } catch (e) { }
+      S.orders = []; document.getElementById('bk').style.display = '';
+      est('☁ cargando…'); go(); await traer(true); calc(); go();
+      setInterval(() => { if (document.visibilityState === 'visible') traer() }, 10000);
+    } catch (e) { pantallaCodigo('No hay conexión con la nube. Probá de nuevo.') }
+  }
+  function salir(msg) { token = null; localStorage.removeItem(LK); localStorage.removeItem(LH); pantallaCodigo(msg) }
+
+  async function iniciar() {
+    D.OR = []; D.CL = [];                 // el histórico vive en la nube
+    if (!token) return pantallaCodigo();
+    est('☁ conectando…'); go();           // muestra al instante lo guardado en este equipo
+    await flush(); await traer(!hasta || !S.orders.length);
+    setInterval(() => { if (document.visibilityState === 'visible') traer() }, 10000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') traer() });
+    window.addEventListener('online', () => flush());
+  }
+  return { iniciar, entrar, salir, programar() { clearTimeout(timer); timer = setTimeout(flush, 400) }, flush, traer, uuid, rowToOrd, payload, _estado: () => estadoTxt };
+})();
+</script>
+<script>
+const D={"INS":[["HA-01","Harina","Kg",25.0,22000,"gr",0.88,"CASQUET","2026-08-03"],["AZ-01","Azúcar","kg",50.0,38000,"gr",0.76,"Hilton","2026-08-03"],["DU-01","Dulce de leche","kg",10.0,31500,"gr",3.15,"persona directa","2026-08-01"],["BA-01","Barra de chocolate Pino","kg",0.5,9000,"gr",18.0,"Mercado repostero","2026-08-03"],["CH-01","Chips de chocolate Pino","kg",1.0,12000,"gr",12.0,"CASQUET","2026-08-03"],["CV-01","Chantilly vegetal Richs","lts",0.97,11300,"Cm3",11.649485,"CASQUET","2026-08-07"],["VA-01","Vainillín","lts",5.0,9100,"Cm3",1.82,"CASQUET","2026-08-03"],["QU-01","Queso crema","kg",0.28,3000,"gr",10.714286,"Carrefour","2026-08-03"],["AZ-02","Azúcar morena Ledezma","kg",0.8,2200,"gr",2.75,"Carrefour","2026-08-03"],["MA-01","Margarina con manteca","kg",5.0,25000,"gr",5.0,"Harituc","2026-08-03"],["MA-02","Maicena","kg",10.0,16000,"gr",1.6,"CASQUET","2026-08-03"],["PO-01","Polvo para hornear","kg",1.0,4800,"gr",4.8,"Carrefour","2026-08-03"],["CA-01","Cacao Economico","kg",1.0,9200,"gr",9.2,"CASQUET","2026-08-03"],["SA-01","Sal","kg",0.5,1400,"gr",2.8,"Ta Ti To","2026-08-03"],["FR-01","Fruta de estación","kg",1.0,2000,"gr",2.0,"Verduleria","2026-08-03"],["LE-01","Leche en polvo","kg",0.8,8000,"gr",10.0,"Carrefour","2026-08-03"],["CR-02","Crema de maní","kg",0.485,3700,"gr",7.628866,"Forrajeria Santiago","2026-08-03"],["GA-01","Galleta Oreo","Gr",354.0,1100,"Gr",3.107345,"Carrefour","2026-08-03"],["AL-01","Alcohol","lts",0.5,3000,"Cm3",6.0,"CASQUET","2026-08-03"],["CO-01","Colorante Pasta","Gr",15.0,2500,"Gr",166.666667,"Pasteleria x","2026-08-03"],["CO-02","Colorante Liquido","lts",0.02,2500,"Cm3",125.0,"Pasteleria x","2026-08-03"],["CAN-01","Cacao Nesquik","kg",0.3,9849,"gr",32.83,"Carrefour","2026-08-03"],["CLA-01","Clara de Huevo","Kg",1.2,3960,"gr",3.3,"Forrajeria Colombia","2026-08-03"],["LA-01","Lata de durazno","kg",0.485,3000,"gr",6.185567,"Carrefour","2026-08-03"],["MO-01","Moños","Cm",1000.0,2500,"Cm",0.25,"Merceria noroeste","2026-08-03"],["AC-01","Aceite Maizol Girasol","litros",5.0,10900,"Cm3",2.18,"tatito","2026-08-07"],["CAF-01","Café instantaneo Dolca","Kg",0.17,8830,"Gr",51.941176,"Tatito","2026-08-03"],["ALM-01","Almidón Misky","Kg",10.0,16000,"Gr",1.6,"Tatito","2026-08-04"],["CA-02","Cacao Premium","Kg",0.5,9200,"Gr",18.4,"Tatito","2026-08-05"],["YM-01","Yema de huevo","Kg",0.6,2040,"Gr",3.4,"Tatito","2026-08-06"],["HU-01","Huevo","Kg",1.8,6000,"Gr",3.333333,"Tatito","2026-08-07"],["MEM-01","Membrillo","Kg",5.0,15800,"Gr",3.16,"Tatito","2026-08-08"],["LIM-01","Limon","Kg",0.952,1580,"Gr",1.659664,"",""],["FRU-01","Frutillas","Kg",0.97,4000,"Gr",4.123711,"",""],["CR-01","Crema Rich","Gr",907.0,11300,"Gr",12.458655,"",""]],"PROD":[["Red Velvet- Petit Four",317.87,3445,2662,409,6834,2000,8000],["Pavlovas- Petit Four",194.85,3645,2817,432,7090,1800,7200],["Brownie- Petit Four",251.34,3654,2824,433,7162,2500,10000],["Lemon Pie- Petit Four",58.24,3471,2683,412,6624,1800,7200],["Profiteroles- Petit Four",116.3,3358,2595,398,6468,1800,7200],["Rogel- Petit Four",279.41,3358,2595,398,6631,1800,7200],["Maria Luisa- Torta (15)",3299.52,10005,7732,1186,22223,27000,33000],["Maria Luisa- Torta (20)",5808.36,20793,16069,2466,45136,32000,58000],["Maria Luisa- Torta (30)",10407.53,25143,19431,2981,57963,42000,74600],["Bizcochuelo- Torta (10)",2290.81,14268,11026,1692,29277,20000,37300],["Bizcochuelo- Torta (20)",3133.13,25143,19431,2981,50688,24000,60400],["Bizcochuelo- Torta (30)",4070.74,29493,22792,3497,59853,32000,72500],["Bizcochuelo- Torta (40)",5008.35,29493,22792,3497,60791,40000,76600],["Bizcochuelo- Torta (50)",5945.96,33843,26154,4013,69956,48000,89000],["Mini Cake",775.1,3654,2824,433,7686,5000,5000],["Clasica- Galleta NY",438.79,3567,2757,423,7185,2500,10000],["Cocoa- Galleta NY",359.02,3567,2757,423,7106,2500,10000],["Oreo- Galleta NY",418.82,3567,2757,423,7165,2500,10000],["Red Velvet- Galleta NY",672.9,3567,2757,423,7419,2200,8800],["Matilda",12224.7,9744,7530,1155,30654,40000,40000],["Personalizado",672.9,4437,3429,526,9065,32000,32000],["Pasta Frola",3433.1,10614,8203,1259,23508,20000,20000],["Tarta de Frutilla",5432.57,14268,11026,1692,32419,24000,24000]],"REC":{"BROWNIE- PETIT FOUR":[["CA-01","Cacao Economico",100.0,"gr",920],["MA-01","Margarina con manteca",100.0,"gr",500],["HU-01","Huevo",4.0,"UNIDAD",13.33],["AZ-01","Azúcar",200.0,"gr",152],["HA-01","Harina",100.0,"gr",88],["SA-01","Sal",3.0,"gr",8.4],["DU-01","Dulce de leche",210.0,"gr",661.5],["CV-01","Chantilly vegetal Richs",70.0,"gr",815.46],["CH-01","Chips de chocolate Pino",30.0,"gr",360]],"LEMON PIE- PETIT FOUR":[["MA-01","Margarina con manteca",125.0,"gr",625],["AZ-01","Azúcar",150.0,"gr",114],["HU-01","Huevo",1.0,"UNIDAD",3.33],["VA-01","Vainillín",5.0,"gr",9.1],["HA-01","Harina",250.0,"gr",220],["HU-01","Huevo",4.0,"UNIDAD",13.33],["HU-01","Huevo",2.0,"UNIDAD",6.67],["AZ-01","Azúcar",120.0,"gr",91.2],["MA-01","Margarina con manteca",60.0,"gr",300],["HU-01","Huevos",1.0,"unidad",3.33],["AZ-01","Azúcar común",92.0,"gr",69.92]],"PROFITEROLES- PETIT FOUR":[["SA-01","Sal",10.0,"gr",28],["AZ-01","Azúcar",20.0,"gr",15.2],["HA-01","Harina",600.0,"gr",528],["MA-01","Margarina con manteca",400.0,"gr",2000],["HU-01","Huevo",16.0,"UNIDAD",53.33],["HU-01","Huevo",6.0,"",20],["AZ-01","Azúcar",342.0,"",259.92],["MA-01","Margarina con manteca",114.0,"",570],["VA-01","Vainillín",8.0,"",14.56]],"ROGEL- PETIT FOUR":[["HA-01","Harina",400.0,"gr",352],["CR-01","Crema Rich",400.0,"gr",4983.46],["AL-01","Alcohol",20.0,"gr",120],["DU-01","Dulce de leche",900.0,"gr",2835],["HU-01","Huevos",2.0,"unidad",6.67],["AZ-01","Azúcar común",112.0,"gr",85.12]],"MARIA LUISA- TORTA (20)":[["HA-01","Harina",450.0,"gr",396],["HU-01","yemas",160.0,"gr",533.33],["AZ-01","Azúcar",80.0,"gr",60.8],["MA-01","Margarina con manteca",80.0,"gr",400],["AL-01","Alcohol",20.0,"gr",120],["DU-01","Dulce de leche",1300.0,"gr",4095],["","Merengue",400.0,"gr",203.23]],"MARIA LUISA- TORTA (30)":[["HA-01","Harina",900.0,"gr",792],["HU-01","yemas",320.0,"gr",1066.67],["AZ-01","Azúcar",160.0,"gr",121.6],["MA-01","Margarina con manteca",160.0,"gr",800],["AL-01","Alcohol",40.0,"gr",240],["DU-01","Dulce de leche",2200.0,"gr",6930],["","Merengue",900.0,"gr",457.26]],"MARIA LUISA- TORTA (15)":[["HA-01","Harina",300.0,"gr",264],["HU-01","Huevo",120.0,"gr",400],["AZ-01","Azúcar",60.0,"gr",45.6],["MA-01","Margarina con manteca",60.0,"gr",300],["AL-01","Alcohol",15.0,"gr",90],["DU-01","Dulce de leche",650.0,"gr",2047.5],["","Merengue",300.0,"gr",152.42]],"MARIA LUISA ESP- TORTA (20)":[["HA-01","Harina",450.0,"gr",396],["HU-01","yemas",160.0,"gr",533.33],["AZ-01","Azúcar",80.0,"gr",60.8],["MA-01","Margarina con manteca",80.0,"gr",400],["AL-01","Alcohol",20.0,"gr",120],["DU-01","Dulce de leche",1300.0,"gr",4095],["","Merengue",400.0,"gr",203.23],["CR-01","Crema Rich",60.0,"gr",747.52],["BA-01","Barra de chocolate Pino",60.0,"gr",1080]],"MARIA LUISA ESP- TORTA (30)":[["HA-01","Harina",900.0,"gr",792],["HU-01","yemas",320.0,"gr",1066.67],["AZ-01","Azúcar",160.0,"gr",121.6],["MA-01","Margarina con manteca",160.0,"gr",800],["AL-01","Alcohol",40.0,"gr",240],["DU-01","Dulce de leche",2200.0,"gr",6930],["","Merengue",900.0,"gr",457.26],["CR-01","Crema Rich",80.0,"gr",996.69],["BA-01","Barra de chocolate Pino",80.0,"gr",1440]],"MARIA LUISA ESP- TORTA (15)":[["HA-01","Harina",300.0,"gr",264],["HU-01","Huevo",120.0,"gr",400],["AZ-01","Azúcar",60.0,"gr",45.6],["MA-01","Margarina con manteca",60.0,"gr",300],["AL-01","Alcohol",15.0,"gr",90],["DU-01","Dulce de leche",650.0,"gr",2047.5],["","Merengue",300.0,"gr",152.42],["CR-01","Crema Rich",40.0,"gr",498.35],["BA-01","Barra de chocolate Pino",40.0,"gr",720]],"BIZCOCHUELO- TORTA (20)":[["HU-01","Huevo",360.0,"gr",1200],["AZ-01","Azúcar",210.0,"gr",159.6],["HA-01","Harina",240.0,"gr",211.2],["VA-01","Vainillín",5.0,"gr",9.1],["DU-01","Dulce de leche",400.0,"gr",1260],["","merengue",450.0,"gr",228.63],["","almibar (azucar)",170.0,"gr",64.6]],"BIZCOCHUELO- TORTA (30)":[["HU-01","Huevo",480.0,"gr",1600],["AZ-01","Azúcar",280.0,"gr",212.8],["HA-01","Harina",320.0,"gr",281.6],["VA-01","Vainillín",5.0,"gr",9.1],["DU-01","Dulce de leche",500.0,"gr",1575],["","merengue",600.0,"gr",304.84],["","almibar",230.0,"gr",87.4]],"BIZCOCHUELO- TORTA (40)":[["HU-01","Huevo",600.0,"gr",2000],["AZ-01","Azúcar",350.0,"gr",266],["HA-01","Harina",400.0,"gr",352],["VA-01","Vainillín",5.0,"gr",9.1],["DU-01","Dulce de leche",600.0,"gr",1890],["","merengue",750.0,"gr",381.05],["","almibar",290.0,"gr",110.2]],"BIZCOCHUELO- TORTA (50)":[["HU-01","Huevo",720.0,"gr",2400],["AZ-01","Azúcar",420.0,"gr",319.2],["HA-01","Harina",480.0,"gr",422.4],["VA-01","Vainillín",5.0,"gr",9.1],["DU-01","Dulce de leche",700.0,"gr",2205],["","merebgue",900.0,"gr",457.26],["","almibar",350.0,"gr",133]],"BIZCOCHUELO- TORTA (10)":[["HU-01","Huevo",240.0,"GR",800],["AZ-01","Azúcar",140.0,"gr",106.4],["HA-01","Harina",160.0,"gr",140.8],["VA-01","Vainillín",5.0,"gr",9.1],["DU-01","Dulce de leche",350.0,"gr",1102.5],["","merengue",200.0,"gr",101.61],["","almibar",80.0,"gr",30.4]],"BIZCOCHUELO- TORTA (15)":[["HU-01","Huevo",300.0,"GR",1000],["AZ-01","Azúcar",175.0,"gr",133],["HA-01","Harina",200.0,"gr",176],["VA-01","Vainillín",5.0,"gr",9.1],["DU-01","Dulce de leche",400.0,"gr",1260],["","merengue",300.0,"gr",152.42],["","almibar",140.0,"gr",53.2]],"PASTA FROLA (20)":[["HA-01","Harina",450.0,"gr",396],["PO-01","Polvo para hornear",10.0,"gr",48],["MA-01","Margarina con manteca",200.0,"gr",1000],["VA-01","Vainillín",5.0,"gr",9.1],["HU-01","Huevo",120.0,"gr",400],["MEM-01","Membrillo",500.0,"gr",1580]],"TARTA DE FRUTILLA (18)":[["HU-01","Huevo",60.0,"gr",200],["MA-01","Margarina con manteca",100.0,"gr",500],["AZ-01","Azúcar",80.0,"gr",60.8],["HA-01","Harina",250.0,"gr",220],["SA-01","Sal",5.0,"gr",14],["LIM-01","Limon",1.0,"gr",174.26],["VA-01","Vainillín",5.0,"gr",9.1],["CR-01","Crema Rich",250.0,"",3114.66],["FRU-01","Frutillas",200.0,"",824.74],["DU-01","Dulce de leche",100.0,"",315]],"MINI CAKE":[["HU-01","Huevo",27.0,"gr",90],["AZ-01","Azúcar",630.0,"gr",478.8],["HA-01","Harina",720.0,"gr",633.6],["VA-01","Vainillín",15.0,"gr",27.3],["DU-01","Dulce de leche",300.0,"gr",945],["CV-01","Chantilly vegetal Richs",600.0,"gr",6989.69],["AZ-01","Azúcar",180.0,"gr",136.8]],"MERENGUE 950 GRS":[["HU-01","Huevo",8.0,"Und",26.67],["AZ-01","Azúcar",600.0,"gr",456]],"CREMA PASTELERA 950 GRS":[["AZ-01","Azúcar",240.0,"Gr",182.4],["ALM-01","Almidón Misky",80.0,"Gr",128],["HU-01","yemas",240.0,"gr",800],["VA-01","Vainillín",10.0,"Gr",18.2]],"CREMA DE MANTECA 950 GRS":[["MA-01","Margarina con manteca",600.0,"Gr",3000],["AZ-01","Azúcar",360.0,"Gr",273.6],["HU-01","yemas",160.0,"Gr",533.33]],"ALMIBAR 600 GRS":[["AZ-01","Azúcar",300.0,"gr",228],["","Agua",300.0,"gr",0.0]],"CREMA PASTELERA  CHOCOLATE 950 GRS":[["AZ-01","Azúcar",240.0,"Gr",182.4],["ALM-01","Almidón Misky",80.0,"Gr",128],["HU-01","yemas",240.0,"Gr",800],["VA-01","Vainillín",10.0,"Gr",18.2],["CAN-01","Cacao Nesquik",20.0,"Gr",656.6]],"CLASICA- GALLETA NY":[["HU-01","Huevo",4.0,"",13.33],["VA-01","Vainillín",8.0,"",14.56],["SA-01","Sal",4.0,"",11.2],["PO-01","Polvo para hornear",8.0,"",38.4],["HA-01","Harina",400.0,"",352],["CH-01","Chips de chocolate Pino",280.0,"",3360],["DU-01","Dulce de leche",240.0,"",756],["CH-01","Chips de chocolate Pino",60.0,"",720]],"CACAO- GALLETA NY":[["MA-01","Margarina con manteca",240.0,"gr",1200],["AZ-02","Azúcar morena Ledezma",200.0,"gr",550],["AZ-01","Azúcar",100.0,"gr",76],["HU-01","Huevo",4.0,"UNIDAD",13.33],["VA-01","Vainillín",8.0,"gr",14.56],["SA-01","Sal",4.0,"gr",11.2],["PO-01","Polvo para hornear",8.0,"gr",38.4],["HA-01","Harina",400.0,"gr",352],["CA-01","Cacao Economico",60.0,"gr",552],["DU-01","Dulce de leche",80.0,"gr",252],["DU-01","Dulce de leche",80.0,"gr",252],["CR-01","Crema Rich",80.0,"gr",996.69]],"OREO- GALLETA NY":[["MA-01","Margarina con manteca",240.0,"gr",1200],["AZ-02","Azúcar morena Ledezma",200.0,"gr",550],["AZ-01","Azúcar",100.0,"gr",76],["HU-01","Huevo",4.0,"unidades",13.33],["VA-01","Vainillín",8.0,"gr",14.56],["SA-01","Sal",4.0,"gr",11.2],["PO-01","Polvo para hornear",8.0,"gr",38.4],["HA-01","Harina",400.0,"gr",352],["CR-02","Crema de maní",80.0,"gr",610.31],["BA-01","Barra de chocolate Pino",80.0,"gr",1440],["CH-01","Chips de chocolate Pino",60.0,"gr",720]],"RED VELVET- GALLETA NY":[["MA-01","Margarina con manteca",240.0,"gr",1200],["AZ-02","Azúcar morena Ledezma",200.0,"gr",550],["AZ-01","Azúcar",100.0,"gr",76],["HU-01","Huevo",4.0,"UNIDAD",13.33],["VA-01","Vainillín",8.0,"gr",14.56],["SA-01","Sal",4.0,"gr",11.2],["PO-01","Polvo para hornear",8.0,"gr",38.4],["HA-01","Harina",400.0,"gr",352],["CH-01","Chips de chocolate Pino",60.0,"gr",720],["MA-01","Margarina con manteca",80.0,"gr",400],["CO-01","Colorante Pasta",8.0,"gr",1333.33],["QU-01","Queso crema",240.0,"gr",2571.43],["VA-01","Vainillín",8.0,"gr",14.56],["MA-01","Margarina con manteca",12.0,"gr",60],["CH-01","Chips de chocolate Pino",60.0,"gr",720]],"MATILDA 15 PORCIONES":[["HU-01","Huevo",3.0,"UNIDAD",10],["AZ-01","Azúcar",200.0,"gr",152],["va-01","Vainillín",5.0,"mlt",9.1],["HA-01","Harina",200.0,"gr",176],["ca-01","Cacao Economico",60.0,"gr",552],["po-01","Polvo para hornear",10.0,"gr",48],["sa-01","Sal",5.0,"gr",14],["ba-01","Barra de chocolate Pino",400.0,"gr",7200],["CR-01","Crema Rich",300.0,"gr",3737.6],["MA-01","Margarina con manteca",50.0,"gr",250],["az-01","Azúcar",100.0,"gr",76]],"PERSONALIZACION":[["MA-01","Margarina con manteca",240.0,"gr",1200],["AZ-02","Azúcar morena Ledezma",200.0,"gr",550],["AZ-01","Azúcar",100.0,"gr",76],["HU-01","Huevo",4.0,"Und",13.33],["VA-01","Vainillín",8.0,"gr",14.56],["SA-01","Sal",4.0,"gr",11.2],["PO-01","Polvo para hornear",8.0,"gr",38.4],["HA-01","Harina",400.0,"gr",352],["CH-01","Chips de chocolate Pino",60.0,"gr",720],["MA-01","Margarina con manteca",80.0,"gr",400],["CO-01","Colorante Pasta",8.0,"gr",1333.33],["QU-01","Queso crema",240.0,"gr",2571.43],["VA-01","Vainillín",8.0,"gr",14.56],["MA-01","Margarina con manteca",12.0,"gr",60],["CH-01","Chips de chocolate Pino",60.0,"gr",720]],"RED VELVET- PETIT FOUR":[["HA-01","Harina",280.0,"gr",246.4],["CO-01","Colorante Pasta",6.0,"gr",1000],["MA-01","Margarina con manteca",120.0,"gr",600],["AZ-01","Azúcar",300.0,"gr",228],["HU-01","Huevo",10.0,"und",33.33],["VA-01","Vainillín",10.0,"gr",18.2],["CA-01","Cacao Economico",30.0,"gr",276],["PO-01","Polvo para hornear",10.0,"gr",48],["QU-01","Queso crema",260.0,"gr",2785.71],["CV-01","Chantilly vegetal Richs",260.0,"gr",3028.87]]},"CL":[],"OR":[]};Object.values(D.REC).forEach(r=>r.forEach(i=>{i[0]=String(i[0]).toUpperCase()}));
+D.REC['PAVLOVAS- PETIT FOUR']=[["HU-01","Huevo",5.0,"UNIDAD",16.67],["AZ-01","Azúcar",200.0,"gr",152],["AZ-01","Azúcar",200.0,"gr",152],["MA-02","Maicena",25.0,"gr",40],["DU-01","Dulce de leche",600.0,"gr",1890],["CV-01","Chantilly vegetal Richs",300.0,"gr",3494.85],["FR-01","Fruta de estación",50.0,"gr",100]];
+[['COCOA- GALLETA NY','CACAO- GALLETA NY'],['MATILDA','MATILDA 15 PORCIONES'],['PASTA FROLA','PASTA FROLA (20)'],['TARTA DE FRUTILLA','TARTA DE FRUTILLA (18)']].forEach(a=>{if(D.REC[a[1]])D.REC[a[0]]=D.REC[a[1]]});
+let TODAY=new Date();const $=s=>document.querySelector(s);
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fm=n=>n==null||isNaN(n)?'–':'$'+Math.round(n).toLocaleString('es-AR');const pc=n=>n==null||!isFinite(n)?'–':n.toFixed(1)+'%';
+const EMP=277.78;let S={px:{},st:{},orders:[]};
+try{const raw=localStorage.getItem('dolce_v1');if(raw){try{S=Object.assign(S,JSON.parse(raw))}catch(e){try{localStorage.setItem('dolce_v1_corrupto_'+Date.now(),raw)}catch(_){}setTimeout(()=>alert('⚠ Los datos guardados estaban dañados. Se guardó una copia (dolce_v1_corrupto) y la app arrancó vacía. Restaurá un respaldo.'),400)}}}catch(e){}try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+let lsAviso=0;const save=()=>{if(typeof CLOUD!='undefined')CLOUD.programar();try{const j=JSON.stringify(S),dia=new Date().toISOString().slice(0,10);if(localStorage.getItem('dolce_bak_dia')!==dia){const prev=localStorage.getItem('dolce_v1');if(prev){localStorage.setItem('dolce_v1_bak',prev);}localStorage.setItem('dolce_bak_dia',dia)}localStorage.setItem('dolce_v1',j)}catch(e){if(Date.now()-lsAviso>300000){lsAviso=Date.now();alert('⚠ NO SE PUDO GUARDAR en este navegador (memoria llena o modo privado). Descargá un respaldo ahora con los botones de abajo.')}}};
+const INS=D.INS.map(r=>({c:r[0],n:r[1],u:r[2],q:r[3],p:r[4],uu:r[5],cu:r[6],pv:r[7],f:r[8]}));const IM={};INS.forEach(i=>IM[i.c]=i);
+const setPx=(c,v)=>{if(v===''||!isFinite(+v)||+v<0){go();return}S.px[c]=+v;(S.fd=S.fd||{})[c]=iso(new Date());save();go()};const cu=c=>{const i=IM[c];return i.cu*((S.px[c]??i.p)/i.p)};
+const YL={'RED VELVET- PETIT FOUR':26,'BROWNIE- PETIT FOUR':14,'LEMON PIE- PETIT FOUR':25,'PROFITEROLES- PETIT FOUR':30,'ROGEL- PETIT FOUR':30,'MINI CAKE':12,'CLASICA- GALLETA NY':12,'OREO- GALLETA NY':12,'RED VELVET- GALLETA NY':12,'PAVLOVAS- PETIT FOUR':30,'COCOA- GALLETA NY':12};
+const Y0=k=>YL[k]||1,Yn=k=>(S.yl&&S.yl[k])||Y0(k);
+const eggU=i=>i[0]=='HU-01'&&i[2]<=30&&(!i[3]||/^un(d|id)/i.test(i[3]));
+const ic=i=>{if(IM[i[0]])return i[4]*((S.px[i[0]]??IM[i[0]].p)/IM[i[0]].p)*(eggU(i)?40:1);if(/^mer/i.test(i[1]))return i[2]*(8*40*cu('HU-01')+600*cu('AZ-01'))/950;if(/alm[ií]bar/i.test(i[1]))return i[2]*0.5*cu('AZ-01');return i[4]};
+const rc=k=>D.REC[k]?D.REC[k].reduce((s,i)=>s+ic(i),0)/Yn(k):null;
+const key=(p,n)=>/bizcoch/i.test(p)?`BIZCOCHUELO- TORTA (${n})`:/mar[ií]a/i.test(p)?`MARIA LUISA- TORTA (${n})`:null;
+const CFN={"FX":[["Luz",686570.0,0.4],["Gasnor",50000.0,0.4],["Internet/teléfono",55000.0,1.0],["Colectivo",10000.0,1.0]],"MO":[["Nancy","Producción",288.0,8700.0,0.7],["Walter","Ventas/Edicion/Transporte",120.0,8700.0,0.4],["Ariel","Administración",30.0,8700.0,0.3],["Vale","Marketing",180.0,8700.0,0.5]],"HR":[["Red Velvet- Petit Four",0.076,0.12,0.1,0.1],["Pavlovas- Petit Four",0.099,0.12,0.1,0.1],["Brownie- Petit Four",0.1,0.12,0.1,0.1],["Lemon Pie- Petit Four",0.079,0.12,0.1,0.1],["Profiteroles- Petit Four",0.066,0.12,0.1,0.1],["Rogel- Petit Four",0.066,0.12,0.1,0.1],["Maria Luisa- Torta (15)",0.83,0.12,0.1,0.1],["Maria Luisa- Torta (20)",2.0,0.12,0.1,0.17],["Maria Luisa- Torta (30)",2.5,0.12,0.1,0.17],["Bizcochuelo- Torta (10)",1.25,0.12,0.1,0.17],["Bizcochuelo- Torta (20)",2.5,0.12,0.1,0.17],["Bizcochuelo- Torta (30)",3.0,0.12,0.1,0.17],["Bizcochuelo- Torta (40)",3.0,0.12,0.1,0.17],["Bizcochuelo- Torta (50)",3.5,0.12,0.1,0.17],["Mini Cake",0.12,0.12,0.1,0.08],["Clasica- Galleta NY",0.12,0.12,0.1,0.07],["Cocoa- Galleta NY",0.12,0.12,0.1,0.07],["Oreo- Galleta NY",0.12,0.12,0.1,0.07],["Red Velvet- Galleta NY",0.12,0.12,0.1,0.07],["Matilda",0.83,0.12,0.1,0.07],["Personalizado",0.12,0.12,0.1,0.17],["Pasta Frola",0.83,0.12,0.1,0.17],["Tarta de Frutilla",1.25,0.12,0.1,0.17]]};const CF1={"FX":[["Alquiler/uso cocina",10000.0,0.3],["Servicios (luz, gas, agua)",1000000.0,0.4],["Internet/teléfono",18000.0,0.5],["Mantenimiento equipos",50000.0,0.2],["Software/herramientas",0.0,0.0]],"MO":[["Nancy","Producción",160.0,1600.0,0.7],["Walter","Ventas/atención",20.0,1600.0,0.4],["Ariel","Administración",20.0,1600.0,0.3],["Vale","Marketing",63.0,1600.0,0.5]],"HR":[["Red Velvet- Petit Four",0.076,0.12,0.1,0.1],["Pavlovas- Petit Four",0.099,0.12,0.1,0.1],["Brownie- Petit Four",0.1,0.12,0.1,0.1],["Lemon Pie- Petit Four",0.079,0.12,0.1,0.1],["Profiteroles- Petit Four",0.066,0.12,0.1,0.1],["Rogel- Petit Four",0.066,0.12,0.1,0.1],["Maria Luisa- Torta (15)",0.83,0.12,0.1,0.1],["Maria Luisa- Torta (20)",2.0,0.12,0.1,0.17],["Maria Luisa- Torta (30)",2.5,0.12,0.1,0.17],["Bizcochuelo- Torta (10)",1.25,0.12,0.1,0.17],["Bizcochuelo- Torta (20)",2.5,0.12,0.1,0.17],["Bizcochuelo- Torta (30)",3.0,0.12,0.1,0.17],["Bizcochuelo- Torta (40)",3.0,0.12,0.1,0.17],["Bizcochuelo- Torta (50)",3.5,0.12,0.1,0.17],["Mini Cake",0.12,0.12,0.1,0.08],["Clasica- Galleta NY",0.12,0.12,0.1,0.07],["Cocoa- Galleta NY",0.12,0.12,0.1,0.07],["Oreo- Galleta NY",0.12,0.12,0.1,0.07],["Red Velvet- Galleta NY",0.12,0.12,0.1,0.07],["Matilda",0.83,0.12,0.1,0.07],["Personalizado",0.12,0.12,0.1,0.17],["Pasta Frola",0.83,0.12,0.1,0.17],["Tarta de Frutilla",1.25,0.12,0.1,0.17]]};
+const CF0={FX:CFN.FX,MO:CF1.MO,HR:CFN.HR};let PR={};
+const cfg=()=>{if(S.cf&&!S.cfv){if(JSON.stringify(S.cf.MO)==JSON.stringify(CFN.MO))S.cf.MO=JSON.parse(JSON.stringify(CF0.MO));S.cfv=2}return S.cf||(S.cf=JSON.parse(JSON.stringify(CF0)))};
+const cfk=()=>{const c=cfg();return{FT:c.FX.reduce((s,f)=>s+f[1]*f[2],0),G:c.MO.reduce((s,m)=>s+m[2]*m[4],0)||1,K:c.MO.reduce((s,m)=>s+m[2]*m[3]*(1-m[4]),0)}};
+const cfp=h=>{const c=cfg(),k=cfk(),s=h[1]+h[2]+h[3]+h[4];return{mod:h[1]*c.MO[0][3]+h[2]*c.MO[1][3]+h[3]*c.MO[2][3]+h[4]*c.MO[3][3],moi:k.K/k.G*s,fx:k.FT/k.G*s}};
+function calc(){PR={};D.PROD.forEach((p,i)=>{const x=cfp(cfg().HR[i]);PR[p[0].toUpperCase()]={n:p[0],ins:p[1],mo:(x.mod+x.moi)/Yn(p[0].toUpperCase()),fx:x.fx/Yn(p[0].toUpperCase()),tot:p[5],pv:(S.pp&&S.pp[p[0].toUpperCase()])??p[6],np:p[7]}})}
+calc();
+const PNM={};D.PROD.forEach(p=>PNM[p[0].toUpperCase()]=p);
+const EMPQ={'MATILDA':277.78,'MINI CAKE':1.17};
+const nm=p=>{p=String(p);return /^mini ?cake$/i.test(p)?'Mini Cake':/^pasta ?frola$/i.test(p)?'Pasta Frola':/^tartas?$/i.test(p)?'Tarta de Frutilla':p};
+const itemsOf=o=>o.items||[{p:nm(o.p),n:PNM[nm(o.p).toUpperCase()]?0:o.n,q:o.q||1,t:o.t}];
+const ptxtH=o=>esc(ptxt(o));const ptxt=o=>itemsOf(o).map(i=>`${i.q}× ${i.p}${i.n?' ('+i.n+'p)':''}${i.dec?' ['+i.dec+']':''}`).join(' + ');
+const insU=kk=>{const r=rc(kk);return r??PNM[kk][1]*Y0(kk)/Yn(kk)};
+const vc=(p,n)=>{const k=key(p,n);if(k){const r=rc(k);return r?r+EMP:null}const kk=String(p).toUpperCase();return PNM[kk]?insU(kk)+(EMPQ[kk]||0):null};
+const fc=(p,n)=>{const k=key(p,n);if(k){const r=rc(k),P=PR[k];return r&&P?r+P.mo+P.fx+EMP:null}const kk=String(p).toUpperCase();return PNM[kk]?insU(kk)+PR[kk].mo+PR[kk].fx+(EMPQ[kk]||0):null};
+const days=(a,b)=>(new Date(b)-new Date(a))/864e5;const iso=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const ORD=()=>D.OR.map((o,i)=>({d:o[0],ci:o[1],p:o[2],n:o[3],q:o[4],t:o[5],ok:o[6]=='V',a:o[7],e:o[8],items:o[9],oi:i})).filter(o=>o.p!='(sin producto)').map(o=>{const dn=S.dn&&S.dn[o.oi],dd=dn===undefined?(!o.a&&!!o.e&&o.e<=iso(TODAY)):dn;return{...o,done:dd,a:dd?0:o.a}}).concat(S.orders.map((o,i)=>({...o,ok:o.ok!==false,nuevo:1,ix:i,a:o.done?0:o.a})));
+const CLI=()=>{const m=D.CL.map(c=>({n:c[0],tel:c[1],c:0,t:0,pr:'',u:'',fr:null}));ORD().filter(o=>o.ok).forEach(o=>{let c=o.nuevo?m.find(x=>x.n==o.cli):m[o.ci];if(!c){c={n:o.cli,tel:o.tel,c:0,t:0,pr:'',u:'',fr:null};m.push(c)}c.c++;c.t+=o.t;if(!c.pr||o.d<c.pr)c.pr=o.d;if(!c.u||o.d>c.u)c.u=o.d;if(o.tel)c.tel=o.tel});m.forEach(c=>{c.fr=c.c>1?days(c.pr,c.u)/(c.c-1):null});return m.filter(c=>c.c>0)};
+const tabs=['Resumen','Insumos y stock','Lista de compras','Recetas y costos','Clientes','Pedidos','Pedidos de la semana','Nuevo pedido','Costos fijos y MO'];let tab=0;
+function nav(){$('#nav').innerHTML=tabs.map((t,i)=>`<button class="${i==tab?'on':''}" onclick="tab=${i};go()">${t}${i==2?lb():i==6?lw():''}</button>`).join('')}
+function tbl(h,rows,num=[]){return `<div class="w"><table><tr>${h.map((x,i)=>`<th class="${num.includes(i)?'n':''}">${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((x,i)=>`<td class="${num.includes(i)?'n':''}">${x}</td>`).join('')}</tr>`).join('')}</table></div>`}
+let mes='',base='d';const MN=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];const mn=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4);
+const mk=o=>base=='d'?(o.mh||String(o.d||'').slice(0,7)):(/^2026-\d\d-\d\d/.test(o.e||'')&&Math.abs(days(o.d,o.e))<=120?o.e.slice(0,7):'');
+const stt=os=>{let F=0,V=0,Fv=0,Fc=0,Cc=0,sc=0,pend=0;os.forEach(o=>{F+=o.t;pend+=o.a||0;let miss=0;itemsOf(o).forEach(it=>{const v=vc(it.p,it.n),f=fc(it.p,it.n),q=it.q;if(v){V+=v*q;Fv+=it.t}else miss=1;if(f){Fc+=it.t;Cc+=f*q}});sc+=miss});return{n:os.length,F,V,Fv,Fc,Cc,sc,pend}};
+function mens(){const all=ORD().filter(o=>o.ok&&mk(o));const ms=[...new Set(all.map(mk))].sort();const by={};ms.forEach(m=>by[m]=stt(all.filter(o=>mk(o)==m)));return{all,ms,by}}
+function resumen(){const {all,ms,by}=mens();if(mes&&!ms.includes(mes))mes='';const os=mes?all.filter(o=>mk(o)==mes):all;const T=stt(os),TT=stt(all);const cur=iso(TODAY).slice(0,7);const pm={};
+os.forEach(o=>itemsOf(o).forEach(it=>{const v=vc(it.p,it.n),f=fc(it.p,it.n),q=it.q;const k=it.p+(it.n?' ('+it.n+'p)':'');const x=pm[k]??={u:0,f:0,v:0,fc:0,cv:0};x.u+=q;x.f+=it.t;if(v){x.v+=v*q;x.cv+=it.t}if(f)x.fc+=f*q}));
+const i=ms.indexOf(mes),pv=mes&&i>0?by[ms[i-1]]:null,vr=pv&&pv.F?(T.F/pv.F-1)*100:null;const mx=Math.max(...ms.map(m=>by[m].F),1);
+const sel=`<div class="row"><button class="${mes?'':'on'}" onclick="mes='';go()">Todos los meses</button>${ms.map(m=>`<button class="${m==mes?'on':''}" onclick="mes='${m}';go()">${mn(m)}</button>`).join('')}<select onchange="base=this.value;go()"><option value="d" ${base=='d'?'selected':''}>Por fecha del pedido</option><option value="e" ${base=='e'?'selected':''}>Por fecha de entrega</option></select></div>`;
+const dg=ORD().filter(o=>o.ok).length-all.length;
+return sel+`<h2>${mes?mn(mes)+(mes==cur?' (mes en curso)':''):'Todos los meses'}</h2><div class="k"><div class="c"><span>Facturación</span><b>${fm(T.F)}</b><span>${T.n} pedidos · ticket ${fm(T.n?T.F/T.n:0)}</span></div>${mes?`<div class="c"><span>Vs. mes anterior</span><b class="${vr==null?'':vr<0?'er':'ok'}">${vr==null?'–':(vr>0?'+':'')+pc(vr)}</b><span>${pv?mn(ms[i-1])+': '+fm(pv.F):'sin mes anterior'}</span></div><div class="c"><span>Participación en el total</span><b>${pc(T.F/TT.F*100)}</b></div>`:''}<div class="c"><span>Costo de insumos + empaque</span><b>${fm(T.V)}</b><span>${T.n-T.sc} pedidos con receta</span></div><div class="c"><span>Ganancia sobre insumos</span><b class="ok">${fm(T.Fv-T.V)}</b><span>${pc((T.Fv-T.V)/T.Fv*100)} de margen</span></div><div class="c"><span>Resultado tras mano de obra y fijos</span><b class="${T.Fc-T.Cc<0?'er':'ok'}">${fm(T.Fc-T.Cc)}</b><span>con mano de obra y fijos · ${pc((T.Fc-T.Cc)/T.Fc*100)}</span></div><div class="c"><span>A cobrar (saldos)</span><b class="wa">${fm(T.pend)}</b></div></div>
+<h2>Facturación por mes</h2>`+tbl(['Mes','Pedidos','Facturación','','% del total','Ticket prom.','Insumos + empaque','Ganancia s/ insumos','Resultado tras MO y fijos','A cobrar','Var. mes anterior'],ms.map((m,j)=>{const s=by[m],q=j?by[ms[j-1]]:null,v=q&&q.F?(s.F/q.F-1)*100:null,r=s.Fc-s.Cc;return [`<a style="cursor:pointer;color:var(--ac);${m==mes?'font-weight:700':''}" onclick="mes='${m}';go()">${mn(m)}${m==cur?' ●':''}</a>`,s.n,fm(s.F),`<div class="bar" style="width:${s.F/mx*110}px"></div>`,pc(s.F/TT.F*100),fm(s.n?s.F/s.n:0),fm(s.V),fm(s.Fv-s.V),`<span class="${r<0?'er':'ok'}">${fm(r)}</span>`,s.pend?`<span class="wa">${fm(s.pend)}</span>`:'–',v==null?'–':`<span class="${v<0?'er':'ok'}">${v>0?'+':''}${pc(v)}</span>`]}).concat([['<b>TOTAL</b>',TT.n,`<b>${fm(TT.F)}</b>`,'','100%',fm(TT.n?TT.F/TT.n:0),fm(TT.V),fm(TT.Fv-TT.V),fm(TT.Fc-TT.Cc),fm(TT.pend),'']]),[1,2,4,5,6,7,8,9,10])+`<p class="mu">● mes en curso (datos parciales). Tocá un mes para ver su detalle.${dg?` ${dg} pedidos sin fecha de entrega quedan fuera de esta vista.`:''}</p>
+<h2>Ventas por producto — ${mes?mn(mes):'todos los meses'}</h2>${tbl(['Producto','Unid.','Facturación','Insumos + empaque','Margen s/ insumos','Costo total real','Margen real'],Object.entries(pm).sort((a,b)=>b[1].f-a[1].f).slice(0,14).map(([k,x])=>[esc(k),x.u,fm(x.f),x.v?fm(x.v):'sin receta',x.v?pc((x.cv-x.v)/x.cv*100):'–',x.fc?fm(x.fc):'–',x.fc?`<span class="${x.f<x.fc?'er':'ok'}">${pc((x.f-x.fc)/x.f*100)}</span>`:'–']),[1,2,3,4,5,6])}
+<p class="mu">Margen real = precio cobrado menos insumos actualizados, empaque, mano de obra y costos fijos. ${T.sc} pedidos sin receta cargada quedan fuera del costo.</p>`}
+const SUB={mer:[['HU-01',320/950],['AZ-01',600/950]],alm:[['AZ-01',0.5]]};
+const uso=(k,q)=>{const u={};(D.REC[k]||[]).forEach(i=>{const add=(c,a)=>u[c]=(u[c]||0)+a*q;if(IM[i[0]]&&i[2])add(i[0],i[2]*(eggU(i)?40:1));else if(/^mer/i.test(i[1]))SUB.mer.forEach(s=>add(s[0],s[1]*i[2]));else if(/alm[ií]bar/i.test(i[1]))SUB.alm.forEach(s=>add(s[0],s[1]*i[2]))});return u};
+function consumo(d=30){const lim=iso(new Date(TODAY-d*864e5));const u={};ORD().filter(o=>o.ok&&o.d>=lim).forEach(o=>itemsOf(o).forEach(it=>{const k=key(it.p,it.n)||(PNM[String(it.p).toUpperCase()]?String(it.p).toUpperCase():null);if(k)Object.entries(uso(k,it.q/Yn(k))).forEach(([c,a])=>u[c]=(u[c]||0)+a)}));return u}
+function insumos(){const u=consumo(VW);const dh=iso(TODAY);return `<div class="row"><span class="mu">Editá precio, stock y mínimo: se guardan en este navegador y recalculan todos los costos. Elegí la unidad de carga de cada insumo (por ejemplo kg o gramos): el programa convierte solo a la unidad que usan las recetas. El stock se descuenta solo al registrar un pedido en “Nuevo pedido”. Cuando comprás un insumo, tildá la casilla de “Cargar compra” (podés cambiar la cantidad de presentaciones) y se suma al stock lo que trae cada una, por ejemplo 25 kg de harina. Si cargás un mínimo, cuando el stock llega a ese valor el insumo pasa solo a la Lista de compras.</span></div>`+tbl(['Código','Insumo','Compra','Precio compra','Costo/u. uso','Actualizado','Unidad de carga','Stock','Mínimo','Consumo (90 d)','Alcanza','Cargar compra','Estado'],INS.map(i=>{const ef=(S.fd&&S.fd[i.c])||i.f,age=ef?days(ef,dh):null;const s=S.st[i.c]||{};const cons=u[i.c]||0;let est=[];
+if(s.s!=null&&s.m!=null&&s.s<=s.m)est.push('<span class="er">reponer</span>');else if(s.s!=null&&cons>0&&s.s/(cons/VW)<7)est.push('<span class="er">&lt;7 días de stock</span>');
+if(!est.length)est.push('<span class="ok">ok</span>');
+return [i.c,i.n,i.q+' '+i.u,`<input type="number" value="${S.px[i.c]??i.p}" onchange="setPx('${i.c}',this.value)">`,cu(i.c).toFixed(2),ef||'–',`<select onchange="su('${i.c}',this.value)">${FU[fam(i.uu)].map(u=>`<option value="${u}" ${u==dispU(i.c)?'selected':''}>${UL[u]}</option>`).join('')}</select>`,`<input type="number" step="any" value="${cv(i.c,s.s)}" onchange="stu('${i.c}','s',this.value)">`,`<input type="number" step="any" value="${cv(i.c,s.m)}" onchange="stu('${i.c}','m',this.value)">`,fq(i.c,cons),alcH(s.s,cons),ccH(i.c),est.join(' ')]}),[3,4,7,8,9,10])+histC()}
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const enc=t=>String(t==null?'':t).replace(/[–—−]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...').replace(/[^\x20-\x7E\xA0-\xFF]/g,'');
+function mkPdf(){const W=595.28,H=841.89,pages=[[]];const P=()=>pages[pages.length-1];const esc=t=>enc(t).replace(/[\\()]/g,'\\$&');
+const w=(t,sz,b)=>{let s=0;for(const ch of enc(t)){const c=ch.charCodeAt(0);s+=c>=32&&c<=126?HW[c-32]:c==215?584:c==183?278:556}return s*sz/1000*(b?1.08:1)};
+const f2=n=>n.toFixed(2);
+return{W,H,w,page:()=>pages.push([]),
+text(x,y,t,sz=11,b=false,col=[0,0,0]){P().push(`${col.join(' ')} rg BT /F${b?2:1} ${sz} Tf ${f2(x)} ${f2(H-y)} Td (${esc(t)}) Tj ET`)},
+rect(x,y,wd,h,fill,stroke){const o=[];if(fill)o.push(`${fill.join(' ')} rg ${f2(x)} ${f2(H-y-h)} ${f2(wd)} ${f2(h)} re f`);if(stroke)o.push(`${stroke.join(' ')} RG 0.8 w ${f2(x)} ${f2(H-y-h)} ${f2(wd)} ${f2(h)} re S`);P().push(o.join(' '))},
+line(x1,y1,x2,y2,col=[.8,.8,.8]){P().push(`${col.join(' ')} RG 0.8 w ${f2(x1)} ${f2(H-y1)} m ${f2(x2)} ${f2(H-y2)} l S`)},
+wrap(t,sz,b,mw){const out=[];let cur='';enc(t).split(/\s+/).filter(Boolean).forEach(wd=>{const nx=cur?cur+' '+wd:wd;if(w(nx,sz,b)<=mw||!cur)cur=nx;else{out.push(cur);cur=wd}});if(cur)out.push(cur);return out.length?out:['']},
+build(){const objs=[];const add=s=>objs.push(s)-1;add('<< /Type /Catalog /Pages 2 0 R >>');add('');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');const kids=[];
+pages.forEach(p=>{const c=p.join('\n');const ci=add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);const pi=add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f2(W)} ${f2(H)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${ci+1} 0 R >>`);kids.push(pi+1)});
+objs[1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
+let out='%PDF-1.4\n';const off=[];objs.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});const xr=out.length;
+out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u}}}
+const fD=d=>String(d||'').split('-').reverse().join('/');const DSEM=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function pdfPed(ix){const o=S.orders[ix];if(!o){alert('No se encontró el pedido.');return}
+const d=mkPdf(),M=40,CW=d.W-2*M,AC=[.66,.35,.54],HB=[.97,.82,.90],PL=[.33,.16,.27],GR=[.45,.45,.45],MD=o.mod||(o.dir?'Delivery':'Retiro');let y;
+const lab=(t,yy)=>d.text(M,yy,t.toUpperCase(),8,true,GR);
+d.rect(0,0,d.W,66,HB);d.text(M,31,'Dolcethel',22,true,PL);d.text(M,50,'Hoja de entrega',11,false,PL);const rt='Pedido registrado el '+fD(o.d);d.text(d.W-M-d.w(rt,10),50,rt,10,false,PL);
+const dt=o.e?new Date(o.e+'T00:00:00'):null,dtx=dt?DSEM[dt.getDay()]+' '+fD(o.e):'Sin fecha';
+d.rect(M,84,CW,58,[1,.95,.98],AC);d.text(M+12,102,('Fecha y hora de '+(MD=='Retiro'?'retiro':'entrega')).toUpperCase(),8,true,GR);d.text(M+12,126,(dtx.charAt(0).toUpperCase()+dtx.slice(1))+(o.h?'  ·  '+o.h+' hs':''),19,true,AC);
+d.text(d.W-M-12-d.w(MD.toUpperCase(),13,true),126,MD.toUpperCase(),13,true);
+y=170;lab('Cliente',y);d.text(M,y+18,o.cli,14,true);d.text(M,y+35,'Tel: '+(o.tel||'-'),12,false);
+y+=62;const pr=(o.dir||'').split(' · ');
+if(MD=='Delivery'){lab('Dirección de entrega',y);d.text(M,y+18,((pr[0]||'')+' '+(pr[1]||'')).trim()||'-',14,true);let yy=y+35;if(pr[2]){d.text(M,yy,'Barrio / zona: '+pr[2],12);yy+=17}if(pr[3]){d.wrap('Referencias: '+pr[3],12,false,CW).forEach(l=>{d.text(M,yy,l,12);yy+=16})}y=yy+10}
+else{lab('Modalidad',y);d.text(M,y+18,'El cliente retira el pedido',13,true);y+=44}
+lab('Productos',y);y+=8;d.rect(M,y,CW,20,HB);d.text(M+8,y+14,'Cant.',10,true,PL);d.text(M+60,y+14,'Producto',10,true,PL);const sh='Subtotal';d.text(M+CW-8-d.w(sh,10,true),y+14,sh,10,true,PL);y+=20;
+itemsOf(o).forEach((it,k)=>{const nm=(it.n?it.p+' ('+it.n+' porciones)':it.p)+(it.dec?' - Decoración: '+it.dec:''),ls=d.wrap(nm,12,true,CW-190),h=Math.max(24,ls.length*16+8);if(y+h>d.H-70){d.page();y=50}
+if(k%2)d.rect(M,y,CW,h,[.97,.96,.97]);d.text(M+8,y+17,it.q+' x',13,true);ls.forEach((l,j)=>d.text(M+60,y+17+j*16,l,12,true));const st=fm(it.t);d.text(M+CW-8-d.w(st,12),y+17,st,12);y+=h});
+if(o.env>0){const h=24;if(y+h>d.H-70){d.page();y=50}d.text(M+8,y+17,'Envío',13,true);d.text(M+60,y+17,'Costo de envío',12,true);const st=fm(o.env);d.text(M+CW-8-d.w(st,12),y+17,st,12);y+=h}
+d.line(M,y,M+CW,y,AC);y+=14;if(y>d.H-250){d.page();y=50}
+const sal=o.t-(o.sen||0),bx=M+CW-250;
+const row=(a,b,yy,bold)=>{d.text(bx,yy,a,12,bold);d.text(M+CW-d.w(b,12,bold),yy,b,12,bold)};
+row('Total del pedido',fm(o.t),y+12,true);row('Seña recibida'+(o.fp?' ('+o.fp+')':''),fm(o.sen||0),y+30,false);
+d.rect(bx-8,y+42,258,40,sal>0?[1,.95,.82]:[.88,.96,.9],sal>0?[.7,.42,0]:[.18,.49,.31]);
+if(sal>0){d.text(bx,y+58,'COBRAR AL ENTREGAR',9,true,[.5,.3,0]);d.text(bx,y+75,fm(sal),17,true,[.5,.3,0])}else{d.text(bx,y+66,'PAGADO - no cobrar',14,true,[.18,.49,.31])}
+if(o.obs){lab('Observaciones',y+8);let yy=y+26;d.wrap(o.obs,12,false,CW-290).forEach(l=>{d.text(M,yy,l,12);yy+=16})}
+y+=110;if(y>d.H-110){d.page();y=50}
+d.line(M,y,M+CW,y);y+=26;const bxk=(x,t)=>{d.rect(x,y-11,14,14,null,[.3,.3,.3]);d.text(x+22,y,t,12)};bxk(M,'Entregado');bxk(M+130,'Cobrado');d.text(M+260,y,'Recibió: ______________________',12);
+const bytes=d.build(),a=document.createElement('a'),nmf='Pedido_'+enc(o.cli).replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')+'_'+(o.e||o.d)+'.pdf';
+a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=nmf;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+const st=(c,k,v)=>{(S.st[c]??={})[k]=v===''?null:+v;save();go()};
+const UF={g:1,kg:1000,ml:1,l:1000,cm:1,m:100,u:1};const UL={g:'g',kg:'kg',ml:'cm³',l:'litros',cm:'cm',m:'metros',u:'unidades'};
+const FU={m:['g','kg'],v:['ml','l'],l:['cm','m'],c:['u']},UD={m:'kg',v:'l',l:'m',c:'u'};
+const fam=uu=>{const x=String(uu).toLowerCase();return /^(gr?|gramos?)$/.test(x)?'m':/cm3|^ml$/.test(x)?'v':x=='cm'?'l':'c'};
+const DU={'GA-01':'g','CO-01':'g','CR-01':'g','MO-01':'cm'};
+const dispU=c=>{const f=fam(IM[c].uu),u=S.su&&S.su[c];return FU[f].includes(u)?u:FU[f].includes(DU[c])?DU[c]:UD[f]};
+const su=(c,u)=>{(S.su=S.su||{})[c]=u;save();go()};
+const stu=(c,k,v)=>st(c,k,v===''?'':(+v)*UF[dispU(c)]);
+const cv=(c,a)=>a==null?'':Math.round(a/UF[dispU(c)]*10000)/10000;
+const fq=(c,a)=>{const f=fam(IM[c].uu),r=x=>Math.round(x*100)/100;if(f=='m')return a>=1000?r(a/1000)+' kg':Math.round(a)+' g';if(f=='v')return a>=1000?r(a/1000)+' l':Math.round(a)+' cm³';if(f=='l')return a>=100?r(a/100)+' m':Math.round(a)+' cm';return r(a)+' unid.'};
+
+const sp=(i,v)=>{(S.pp=S.pp||{})[D.PROD[i][0].toUpperCase()]=+v;save();calc();go()};
+const sy=(k,v)=>{(S.yl=S.yl||{})[k]=Math.max(1,Math.round(+v)||1);save();calc();go()};
+function recetas(){return `<div class="row"><span class="mu">Editá el precio actual (por unidad) y las unidades por tanda. Se guarda en este navegador y va en el respaldo de Excel.</span><button onclick="if(confirm('¿Volver a los precios originales del Excel?')){delete S.pp;save();calc();go()}">Restaurar precios</button><button onclick="if(confirm('¿Volver a los rendimientos originales?')){delete S.yl;save();calc();go()}">Restaurar rendimientos</button></div>`+tbl(['Producto','Unid. por tanda','Insumos / unidad','Mano de obra / unidad','Costos fijos / unidad','Costo total / unidad','Precio actual (por unidad)','Margen','Precio nuevo (Excel)','Margen nuevo'],D.PROD.map((p,ix)=>{const kk=p[0].toUpperCase(),Y=Yn(kk),P=PR[kk],r=rc(kk);const ins=r??p[1]*Y0(kk)/Y;const tot=ins+P.mo+P.fx;const mg=(P.pv-tot)/P.pv*100;const nm=(P.np-tot)/P.np*100;return [p[0],Y0(kk)>1?`<input type="number" min="1" value="${Y}" onchange="sy('${kk}',this.value)">`:'1 (entero)',fm(ins),fm(P.mo),fm(P.fx),fm(tot),`<input type="number" value="${P.pv}" onchange="sp(${ix},this.value)">`,`<span class="${mg<0?'er':mg<30?'wa':'ok'}">${pc(mg)}</span>`,fm(P.np),pc(nm)]}),[1,2,3,4,5,6,7,8,9])+`<p class="mu">En los productos que se hacen por tanda (petit fours, mini cake, galletas), el costo unitario es la suma de insumos + mano de obra + costos fijos de la tanda dividida por las unidades que salen, y el precio actual es el de cada unidad. Los demás productos se calculan enteros. Mano de obra y fijos salen de la pestaña Costos fijos y MO.</p>`}
+
+function clientes(){return `<div class="row"><input id="q" placeholder="Buscar cliente" oninput="fl()"><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="rx" onchange="fl()" style="width:auto"> solo recurrentes</label><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="in" onchange="fl()" style="width:auto"> inactivos +30 días</label></div><div id="ct"></div>`}
+function fl(){const q=($('#q').value||'').toLowerCase(),r=$('#rx').checked,ia=$('#in').checked,dh=iso(TODAY);const L=CLI().sort((a,b)=>b.c-a.c||b.t-a.t).filter(c=>c.n.toLowerCase().includes(q)&&(!r||c.c>2)&&(!ia||(c.u&&days(c.u,dh)>30)));
+$('#ct').innerHTML=`<p class="mu">${L.length} clientes</p>`+tbl(['Cliente','Teléfono','Tipo','Compras','Frecuencia','Última compra','Total','Recompensa'],L.slice(0,150).map(c=>[esc(c.n),esc(c.tel)||'<span class="wa">falta</span>',c.c>2?'<span class="tg">RECURRENTE</span>':'NUEVO',c.c,c.fr?Math.round(c.fr)+' d':'–',c.u?c.u+' ('+Math.round(days(c.u,dh))+' d)':'–',fm(c.t),c.c>2?'10% desc. / petit four / envío gratis':'']),[3,6])}
+const anular=i=>{const o=S.orders[i];if(!o||!confirm('¿Anular este pedido? Se devuelven al stock los ingredientes que se habían descontado.'))return;Object.entries(o.desc||{}).forEach(([c,a])=>{const s=S.st[c];if(s&&s.s!=null)s.s=Math.round((s.s+a)*100)/100});if(typeof CLOUD!='undefined'){o.anulado=true;o.ok=false;o.estado='cancelado';o._sync=false;if(EDIT==i){EDIT=null;ln=[{sel:'',q:1,u:''}]}}else{S.orders.splice(i,1);if(EDIT!=null){if(EDIT==i){EDIT=null;ln=[{sel:'',q:1,u:''}]}else if(i<EDIT)EDIT--}}save();go()};
+// ===== Compras, vida útil y lista de compras =====
+const VW=90;const UMB=()=>S.um??14;
+const qU=i=>{const u=String(i.u).toLowerCase().trim();const k=/^kg$/.test(u)||/^(lts?|litros?)$/.test(u)?1000:/^mts?$/.test(u)?100:1;return Math.round(i.q*k*100)/100};
+function needs(){const u=consumo(VW),R=[];INS.forEach(i=>{const c=i.c,s=S.st[c]||{},rate=(u[c]||0)/VW,q=qU(i),pxv=S.px[c]??i.p;const rest=s.s!=null&&rate>0?s.s/rate:null,bajo=s.s!=null&&s.m!=null&&s.s<=s.m;const near=(rest!=null&&rest<=UMB())||bajo;const n=Math.max(1,Math.ceil((rate*30-(s.s||0))/q-1e-9));R.push({i,c,s,rate,q,rest,bajo,near,n,cost:n*pxv,dura:rate>0?q/rate:null})});return R}
+const lb=()=>{const n=needs().filter(x=>x.near).length;return n?` <span class="tg" style="background:var(--pk);color:var(--pkt)">${n}</span>`:''};
+const comprar=(c,n)=>{n=Math.max(1,Math.round(+n)||1);const i=IM[c],a=Math.round(qU(i)*n*100)/100,s=S.st[c]=S.st[c]||{};
+if(!confirm(`Se suman ${fq(c,a)} de ${i.n} al stock (${n} × ${i.q} ${i.u}).${s.s==null?' Todavía no había stock cargado: quedará en '+fq(c,a)+'.':''} ¿Confirmar la compra?`)){go();return}
+s.s=Math.round(((s.s||0)+a)*100)/100;(S.cp=S.cp||[]).push({c,d:iso(TODAY),n,a});save();go()};
+const deshacerCompra=k=>{const x=(S.cp||[])[k];if(!x||!confirm('¿Deshacer esta compra? Se restan del stock las cantidades que se habían sumado.'))return;const s=S.st[x.c];if(s&&s.s!=null)s.s=Math.round((s.s-x.a)*100)/100;S.cp.splice(k,1);save();go()};
+const alcH=(s,cons)=>{if(s==null)return '<span class="mu">sin stock</span>';if(!cons)return '<span class="mu">sin consumo</span>';const d=s/(cons/VW);return `<span class="${d<7?'er':d<14?'wa':'ok'}">${d<1?'<1':Math.round(d)} d</span>`};
+const ccH=c=>`<span class="row" style="margin:0;flex-wrap:nowrap;gap:4px"><input type="number" id="cn-${c}" value="1" min="1" style="width:52px"><input type="checkbox" title="Registrar compra" style="width:auto" onchange="comprar('${c}',$('#cn-${c}').value)"><span class="mu">+${IM[c].q} ${IM[c].u}</span></span>`;
+const histC=()=>{const L=(S.cp||[]).map((x,k)=>({...x,k})).filter(x=>IM[x.c]).reverse().slice(0,15);return L.length?`<h2>Últimas compras registradas</h2>`+tbl(['Fecha','Insumo','Presentaciones','Se sumó al stock',''],L.map(x=>[x.d,IM[x.c].n,x.n+' × '+IM[x.c].q+' '+IM[x.c].u,fq(x.c,x.a),`<button onclick="deshacerCompra(${x.k})">Deshacer</button>`]),[2,3]):''};
+function lista(){const R=needs(),A=R.filter(x=>x.near).sort((a,b)=>(a.rest??1e9)-(b.rest??1e9)),sin=R.filter(x=>x.rate>0&&x.s.s==null).length,tot=A.reduce((s,x)=>s+x.cost,0);
+const fe=d=>{const t=iso(new Date(TODAY.getTime()+Math.max(0,d)*864e5));return t.slice(8)+'/'+t.slice(5,7)};
+const est=x=>x.bajo?'<span class="er">llegó al mínimo</span>':x.rest!=null&&x.rest<7?'<span class="er">urgente</span>':x.near?'<span class="wa">comprar pronto</span>':'<span class="ok">ok</span>';
+const B=R.slice().sort((a,b)=>(a.rest??1e9)-(b.rest??1e9)||(a.dura??1e9)-(b.dura??1e9));
+return `<div class="row"><span class="mu">Estimado con el consumo de los últimos ${VW} días (pedidos con receta). Acá aparecen los insumos que alcanzan menos de</span><input type="number" min="1" style="width:70px" value="${UMB()}" onchange="S.um=Math.max(1,+this.value||14);save();go()"><span class="mu">días o que llegaron al mínimo que cargaste en “Insumos y stock”. La cantidad sugerida cubre los próximos 30 días.</span></div>`
++(sin?`<div class="c wa" style="margin:6px 0">${sin} insumos que usan tus recetas todavía no tienen stock cargado, así que no puedo estimar cuándo se acaban. Cargá el stock en “Insumos y stock”.</div>`:'')
++`<h2>Para comprar</h2>`+(A.length?tbl(['Insumo','Stock actual','Consumo por semana','Se acaba en','Fecha estimada','Mínimo','Sugerido (30 días)','Costo estimado','Estado','Registrar compra'],A.map(x=>[x.i.n,x.s.s!=null?fq(x.c,x.s.s):'–',x.rate?fq(x.c,x.rate*7):'–',x.rest!=null?(x.rest<1?'menos de 1 d':Math.round(x.rest)+' d'):'–',x.rest!=null?fe(x.rest):'–',x.s.m!=null?fq(x.c,x.s.m):'–',`${x.n} × ${x.i.q} ${x.i.u}`,fm(x.cost),est(x),`<span class="row" style="margin:0;flex-wrap:nowrap;gap:4px"><input type="number" id="pc-${x.c}" value="${x.n}" min="1" style="width:52px"><button onclick="comprar('${x.c}',$('#pc-${x.c}').value)">✔ Comprado</button></span>`]).concat([['<b>Total estimado</b>','','','','','','',`<b>${fm(tot)}</b>`,'','']]),[1,2,5,7])+`<p class="mu">Los costos usan el precio de compra cargado en “Insumos y stock”. Al marcar “Comprado” se suma al stock la cantidad de la presentación (por ejemplo 25 kg de harina) y el insumo sale de esta lista.</p>`:`<p class="mu">Por ahora ningún insumo con stock cargado está por acabarse.</p>`)
++`<h2>Vida útil estimada de cada insumo</h2>`+tbl(['Insumo','Consumo por semana','Una compra dura','Stock actual','Alcanza','Estado'],B.map(x=>[x.i.n,x.rate?fq(x.c,x.rate*7):'<span class="mu">sin consumo</span>',x.dura?(x.dura<1?'menos de 1 d':Math.round(x.dura)+' d')+` (${x.i.q} ${x.i.u})`:'–',x.s.s!=null?fq(x.c,x.s.s):'<span class="mu">sin cargar</span>',alcH(x.s.s,x.rate*VW),x.rate?est(x):'–']),[1,2,3,4])}
+// ===== WhatsApp =====
+const waNum=t=>{let d=String(t||'').replace(/\D/g,'').replace(/^0+/,'');return d?(d.startsWith('54')?d:'549'+d):null};
+const waMsg=o=>{const sal=o.t-(o.sen||0),f1=(o.cli||'').split(' ')[0];return `Hola ${f1}! 😊 Te confirmo tu pedido de Dolcethel:\n${itemsOf(o).map(i=>`• ${i.q} × ${i.p}${i.n?' ('+i.n+' porciones)':''}${i.dec?' – decoración: '+i.dec:''}`).join('\n')}${o.env?'\n\nEnvío: '+fm(o.env):''}\n\nTotal: ${fm(o.t)}\nSeña recibida: ${fm(o.sen||0)}\nSaldo a abonar: ${fm(sal)}\n${o.mod=='Retiro'?'Retiro':'Entrega'}: ${fD(o.e)}${o.h?' a las '+o.h+' hs':''}${o.mod!='Retiro'&&o.dir?'\nDirección: '+o.dir.split(' · ').filter(Boolean).join(', '):''}\n¡Gracias! 🍰`};
+const wapp=ix=>{const o=S.orders[ix];if(!o)return;const n=waNum(o.tel);if(!n){alert('El pedido no tiene un teléfono válido.');return}window.open('https://wa.me/'+n+'?text='+encodeURIComponent(waMsg(o)),'_blank')};
+// ===== Pedidos: estado, buscador, orden y filtros =====
+let PF={q:'',ord:'d',by:'d',pr:'',d1:'',d2:'',est:'',lim:150};
+const comp=(nw,ix,chk)=>{const o=nw?S.orders[ix]:null,raw=nw?o.t-(o.sen||0):D.OR[ix][7];
+if(chk){if(raw>0&&!confirm(`Para completar el pedido se registra el cobro del saldo de ${fm(raw)}. ¿Confirmás que se abonó?`)){go();return}}else if(!confirm('¿Volver a marcar este pedido como pendiente? El saldo volverá a figurar como adeudado.')){go();return}
+if(nw){o.done=chk;o.dd=chk?iso(TODAY):'';o._sync=false}else{(S.dn=S.dn||{})[ix]=chk}save();go()};
+function pedidos(){const prods=[...new Set(ORD().flatMap(o=>itemsOf(o).map(i=>i.p)))].sort();const sl=(v,a)=>v==a?' selected':'';
+return `<div class="row"><input id="pq" placeholder="Buscar cliente, teléfono o producto" value="${esc(PF.q)}" style="flex:1;min-width:220px" oninput="PF.q=this.value;PF.lim=150;pf()">
+<select onchange="PF.pr=this.value;PF.lim=150;pf()"><option value="">Todos los productos</option>${prods.map(p=>`<option${sl(PF.pr,p)}>${esc(p)}</option>`).join('')}</select>
+<select onchange="PF.est=this.value;PF.lim=150;pf()"><option value=""${sl(PF.est,'')}>Todos los estados</option><option value="p"${sl(PF.est,'p')}>Pendientes</option><option value="c"${sl(PF.est,'c')}>Completados</option></select></div>
+<div class="row"><select onchange="PF.by=this.value;pf()"><option value="d"${sl(PF.by,'d')}>Fecha del pedido</option><option value="e"${sl(PF.by,'e')}>Fecha de entrega</option></select>
+<label style="display:flex;gap:4px;align-items:center">Desde <input type="date" value="${PF.d1}" onchange="PF.d1=this.value;PF.lim=150;pf()"></label><label style="display:flex;gap:4px;align-items:center">Hasta <input type="date" value="${PF.d2}" onchange="PF.d2=this.value;PF.lim=150;pf()"></label>
+<select onchange="PF.ord=this.value;pf()"><option value="d"${sl(PF.ord,'d')}>Más recientes primero</option><option value="a"${sl(PF.ord,'a')}>Más antiguos primero</option></select>
+<button onclick="PF={q:'',ord:'d',by:'d',pr:'',d1:'',d2:'',est:'',lim:150};go()">Limpiar filtros</button></div><div id="pt"></div>`}
+function pf(){const C=D.CL,dk=o=>PF.by=='e'?(o.e||''):o.d,q=PF.q.toLowerCase().trim();
+let L=ORD().map(o=>({...o,cn:o.nuevo?o.cli:(C[o.ci]||[''])[0],tl:o.nuevo?(o.tel||''):(C[o.ci]||['',''])[1]}));
+if(q)L=L.filter(o=>(o.cn+' '+o.tl+' '+ptxt(o)).toLowerCase().includes(q));
+if(PF.pr)L=L.filter(o=>itemsOf(o).some(i=>i.p==PF.pr));
+if(PF.d1)L=L.filter(o=>dk(o)>=PF.d1);if(PF.d2)L=L.filter(o=>dk(o)&&dk(o)<=PF.d2);
+if(PF.est=='p')L=L.filter(o=>o.ok&&!o.done);if(PF.est=='c')L=L.filter(o=>o.done);
+const sg=PF.ord=='a'?1:-1;L.sort((a,b)=>{const x=dk(a),y=dk(b);if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;return sg*x.localeCompare(y)});
+const V=L.filter(o=>o.ok);
+const rows=L.slice(0,PF.lim).map(o=>[o.d,esc(o.cn)+(o._sync===false?' ⏳':''),ptxtH(o),itemsOf(o).reduce((s,i)=>s+i.q,0),fm(o.t),o.a?`<span class="wa">${fm(o.a)}</span>`:'–',esc(o.nuevo?o.e+' '+(o.h||''):o.e)||'–',o.ok?`<input type="checkbox" style="width:auto" title="Completado (abonado y entregado)" ${o.done?'checked':''} onchange="comp(${o.nuevo?1:0},${o.nuevo?o.ix:o.oi},this.checked)">`:'<span class="er">no válido</span>',o.nuevo?`<button onclick="editPed(${o.ix})">✏ Editar</button> <button onclick="pdfPed(${o.ix})">⬇ PDF</button> <button onclick="wapp(${o.ix})">💬 WhatsApp</button> <button onclick="anular(${o.ix})">Anular</button>`:'']);
+$('#pt').innerHTML=`<p class="mu">${L.length} pedidos${L.length>PF.lim?' (mostrando '+PF.lim+')':''} · facturación ${fm(V.reduce((s,o)=>s+o.t,0))} · saldo a cobrar ${fm(V.reduce((s,o)=>s+(o.a||0),0))}. Tildá “Completado” cuando el pedido se entregó y se abonó el saldo: al tildarlo el saldo queda en $0.</p>`+tbl(['Fecha','Cliente','Producto','Cant.','Total','Adeuda','Entrega','Completado',''],rows,[3,4,5])+(L.length>PF.lim?`<div class="row"><button onclick="PF.lim+=150;pf()">Mostrar más</button></div>`:'')}
+
+// ===== Pedidos de la semana, avisos de 24 hs =====
+const cnOf=o=>o.nuevo?o.cli:(D.CL[o.ci]||[''])[0];
+const dtOf=o=>{const d=String(o.e||'').slice(0,10);if(!/^\d{4}-\d\d-\d\d$/.test(d))return null;const h=/^\d\d:\d\d/.test(o.h||'')?o.h.slice(0,5):'08:00';return new Date(d+'T'+h+':00')};
+const hrsLeft=o=>{const d=dtOf(o);return d?(d-Date.now())/36e5:null};
+const okey=o=>o.nuevo?String(o.id||('n'+o.d+o.cli+o.t+o.e)):'o'+o.oi;
+const fdm=x=>String(x).slice(8,10)+'/'+String(x).slice(5,7);
+let WK=7;
+function urgentes(){return ORD().filter(o=>o.ok&&!o.done&&o.e).map(o=>({o,h:hrsLeft(o)})).filter(x=>x.h!=null&&x.h<=24&&x.h>-72).sort((a,b)=>a.h-b.h)}
+const lw=()=>{const n=urgentes().length;return n?` <span class="tg" style="background:var(--pk);color:var(--pkt)">${n}</span>`:''};
+function notif(L){if(!('Notification' in window)||Notification.permission!='granted')return;S.nt=S.nt||{};let ch=0;L.forEach(o=>{const k=okey(o);if(S.nt[k])return;S.nt[k]=Date.now();ch=1;try{new Notification('⏰ Pedido para entregar en menos de 24 hs',{body:cnOf(o)+' · '+ptxt(o)+' · '+fdm(o.e)+(o.h?' '+o.h+' hs':'')})}catch(e){}});if(ch)save()}
+const pedirPermiso=()=>{try{Notification.requestPermission().then(()=>{alertas();go()})}catch(e){alert('Este navegador no permite notificaciones desde un archivo local. Igual vas a ver el aviso en pantalla mientras la app esté abierta.')}};
+function alertas(){const el=$('#al');if(!el)return;const U=urgentes();document.title=(U.length?'('+U.length+') ':'')+'Dolcethel ERP';notif(U.filter(x=>x.h>=0).map(x=>x.o));
+const perm=('Notification' in window)&&Notification.permission=='default'?`<button onclick="pedirPermiso()">🔔 Activar avisos del navegador</button>`:'';
+el.innerHTML=U.length?`<div class="c" style="background:var(--c4);margin:6px 0"><b>⏰ ${U.length} pedido${U.length>1?'s':''} para entregar en las próximas 24 hs o atrasado${U.length>1?'s':''}</b>${U.slice(0,6).map(x=>`<div>${x.h<0?'<span class="er">atrasado</span>':'<span class="er">faltan '+(x.h<1?'menos de 1':Math.round(x.h))+' h</span>'} · ${esc(cnOf(x.o))} · ${ptxtH(x.o)} · ${fdm(x.o.e)}${x.o.h?' '+x.o.h+' hs':''}</div>`).join('')}<div class="row"><button onclick="tab=6;go()">Ver pedidos de la semana</button>${perm}</div></div>`:''}
+function semana(){const now=new Date(),hoy=iso(now),fin=iso(new Date(now.getTime()+(WK-1)*864e5)),ini=iso(new Date(now.getTime()-3*864e5));
+const L=ORD().filter(o=>o.ok&&!o.done&&o.e&&o.e.slice(0,10)>=ini&&o.e.slice(0,10)<=fin).sort((a,b)=>(a.e.slice(0,10)+(a.h||'08:00')).localeCompare(b.e.slice(0,10)+(b.h||'08:00')));
+const G={};L.forEach(o=>{const d=o.e.slice(0,10),k=d<hoy?'ATR':d;(G[k]=G[k]||[]).push(o)});
+const bk=d=>{const k=days(hoy,d),pv=iso(new Date(new Date(d+'T12:00:00').getTime()-864e5));return k<=0?'Hornear hoy':k==1?'Hornear hoy o mañana':'Hornear el '+fdm(pv)+' o el '+fdm(d)};
+const WD=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const lab=d=>{const k=days(hoy,d),w=WD[new Date(d+'T12:00:00').getDay()];return (k==0?'Hoy':k==1?'Mañana':w.charAt(0).toUpperCase()+w.slice(1))+' · '+fdm(d)};
+const row=o=>{const h=hrsLeft(o),dp=(o.dir||'').split(' · ').filter(Boolean);return [o.h||'<span class="mu">sin hora</span>',esc(cnOf(o))+(o._sync===false?' ⏳':''),ptxtH(o),o.nuevo?(o.mod=='Retiro'?'Retiro':esc(dp.join(', '))||'–'):'–',esc(o.obs||''),o.a?`<span class="wa">${fm(o.a)}</span>`:'–',h==null?'':h<0?'<span class="er">⚠ atrasado</span>':h<=24?`<span class="er">⏰ faltan ${h<1?'menos de 1':Math.round(h)} h</span>`:`<span class="mu">en ${Math.floor(h/24)} d ${Math.round(h%24)} h</span>`,`<input type="checkbox" style="width:auto" title="Completado (abonado y entregado)" onchange="comp(${o.nuevo?1:0},${o.nuevo?o.ix:o.oi},this.checked)">`,o.nuevo?`<button onclick="editPed(${o.ix})">✏ Editar</button> <button onclick="pdfPed(${o.ix})">⬇ PDF</button> <button onclick="wapp(${o.ix})">💬</button>`:'']};
+const H=['Hora','Cliente','Productos','Entrega','Observaciones','Saldo','Aviso','Completado',''];
+const np=('Notification' in window)?Notification.permission:'';
+const P={};L.filter(o=>o.e.slice(0,10)>=hoy).forEach(o=>itemsOf(o).forEach(it=>{const k=it.p+(it.n?' ('+it.n+' porciones)':''),x=P[k]=P[k]||{q:0,d:{}},dd=o.e.slice(0,10);x.q+=it.q;x.d[dd]=(x.d[dd]||0)+it.q}));
+const keys=(G.ATR?['ATR']:[]).concat(Object.keys(G).filter(k=>k!='ATR').sort());
+return `<div class="row"><span class="mu">Pedidos pendientes de los próximos</span><select onchange="WK=+this.value;go()">${[7,14].map(n=>`<option value="${n}"${n==WK?' selected':''}>${n} días</option>`).join('')}</select><span class="mu">y los atrasados de los últimos 3. Los pedidos que cargás en “Nuevo pedido” aparecen acá solos. Avisa cuando falten 24 hs o menos (mientras la app esté abierta en el navegador).</span>${np=='default'?'<button onclick="pedirPermiso()">🔔 Activar avisos del navegador</button>':np=='granted'?'<span class="ok">🔔 Avisos del navegador activados</span>':np=='denied'?'<span class="wa">Avisos del navegador bloqueados (igual se ven en pantalla)</span>':''}</div>`
++(keys.length?keys.map(k=>`<h2>${k=='ATR'?'⚠ Atrasados sin completar':lab(k)} ${k=='ATR'?'':`<span class="tg">${bk(k)}</span>`}</h2>`+tbl(H,G[k].map(row))).join('')+`<h2>Qué hay que producir (próximos ${WK} días)</h2>`+(Object.keys(P).length?tbl(['Producto','Total','Por día de entrega'],Object.entries(P).sort((a,b)=>b[1].q-a[1].q).map(([k,x])=>[esc(k),x.q,Object.entries(x.d).sort().map(([d,q])=>fdm(d)+': '+q).join(' · ')]),[1]):'<p class="mu">Sin pedidos próximos.</p>'):`<p class="mu">No hay pedidos pendientes para estos días.</p>`)}
+// ===== Editar pedidos =====
+let EDIT=null,SGL=[];
+const editPed=ix=>{const o=S.orders[ix];if(!o)return;EDIT=ix;ln=itemsOf(o).map(it=>({sel:/^Torta (María Luisa|Bizcochuelo)$/.test(it.p)&&it.n?'T:'+key(it.p,it.n):'P:'+it.p,q:it.q,dec:it.dec||'',u:it.q?Math.round(it.t/it.q*100)/100:it.t}));tab=7;go();window.scrollTo(0,0)};
+const cancelEdit=()=>{EDIT=null;ln=[{sel:'',q:1,u:''}];go()};
+// ===== Clientes con nombre parecido =====
+const nrm=t=>String(t||'').toLowerCase().replace(/\(.*?\)/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^\s*cl\s+/,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[n]};
+const allCli=()=>{const M=new Map();D.CL.forEach(c=>M.set(c[0],c[1]));S.orders.forEach(o=>M.set(o.cli,o.tel||M.get(o.cli)||''));return [...M]};
+const simCli=(name,tel)=>{const raw=String(name||'').trim().toLowerCase(),n=nrm(name);if(n.length<3)return[];const nt=n.split(' '),dg=String(tel||'').replace(/\D/g,'').slice(-8),out=[];
+allCli().forEach(([cn,ct])=>{if(cn.toLowerCase()==raw)return;const m=nrm(cn);if(!m)return;let why='',pr=9;const mt=m.split(' ');
+if(m==n){why='mismo nombre escrito distinto';pr=0}else if(Math.min(m.length,n.length)>=4&&lev(n,m)<=(Math.max(m.length,n.length)>=9?2:1)){why='nombre muy parecido';pr=1}else{const [a,b]=nt.length<=mt.length?[nt,mt]:[mt,nt];if(a.length>=2&&a.every(w=>b.includes(w))){why='mismo nombre y apellido';pr=2}}
+if(!why&&dg.length==8&&String(ct||'').replace(/\D/g,'').slice(-8)==dg){why='mismo teléfono';pr=3}
+if(why)out.push({n:cn,tel:ct,why,pr})});return out.sort((a,b)=>a.pr-b.pr).slice(0,3)};
+function sg(){const el=$('#sg');if(!el)return;SGL=simCli($('#cli').value,$('#tel').value);el.innerHTML=SGL.length?`<div class="c wa" style="margin:6px 0"><b>⚠ ¿Es un cliente que ya existe?</b> Se parece a: ${SGL.map((x,i)=>`<button onclick="usaCli(${i})">${esc(x.n)}</button> <span class="mu">${x.why}</span>`).join(' · ')}</div>`:''}
+const usaCli=i=>{const x=SGL[i];if(!x)return;$('#cli').value=x.n;if(x.tel)$('#tel').value=x.tel;sg()};
+const resolveCli=(cli,tel)=>{if(EDIT!=null&&S.orders[EDIT]&&S.orders[EDIT].cli==cli)return cli;if(allCli().some(([n])=>n.toLowerCase()==cli.toLowerCase()))return cli;const m=simCli(cli,tel);if(!m.length)return cli;return confirm(`El nombre "${cli}" se parece a un cliente que ya existe:\n\n${m.map(x=>'• '+x.n+' ('+x.why+')').join('\n')}\n\nAceptar = usar "${m[0].n}" (cliente existente).\nCancelar = registrar "${cli}" como cliente nuevo.`)?m[0].n:cli};
+
+let ln=[{sel:'',q:1,u:''}];
+const optsH=()=>{const tor=Object.keys(D.REC).filter(k=>/TORTA/.test(k)&&!/ESP/.test(k));const otros=D.PROD.filter(p=>!/torta/i.test(p[0])&&D.REC[p[0].toUpperCase()]&&p[0]!='Personalizado');const op=p=>`<option value="P:${p[0]}">${p[0]}${Y0(p[0].toUpperCase())>1?' (tanda de '+Yn(p[0].toUpperCase())+')':''}</option>`;const grp=(t,f)=>`<optgroup label="${t}">${otros.filter(f).map(op).join('')}</optgroup>`;
+return `<option value="">Elegí un producto…</option><optgroup label="Tortas">${tor.map(k=>`<option value="T:${k}">${k}</option>`).join('')}${otros.filter(p=>/mini|matilda/i.test(p[0])).map(op).join('')}</optgroup>${grp('Tartas y pasta frola',p=>/tarta|frola/i.test(p[0]))}${grp('Petit fours',p=>/petit/i.test(p[0]))}${grp('Galletas',p=>/galleta/i.test(p[0]))}`};
+const sug=s=>{const P=s&&PR[s.slice(2).toUpperCase()];return P?Math.round(P.pv):''};
+const ltot=()=>ln.reduce((s,l)=>s+(+l.u||0)*l.q,0);
+const lbl=o=>o.replace(/>(MARIA LUISA|BIZCOCHUELO)- TORTA \((\d+)\)/,(m,a,n)=>'>Torta '+(a=='MARIA LUISA'?'María Luisa':'Bizcochuelo')+' · '+n+' porciones');
+const lhtml=()=>ln.map((l,i)=>`<div class="c" style="margin-bottom:8px"><div class="g" style="align-items:end"><label>Producto ${i+1}<select onchange="lc(${i},'sel',this.value)">${lbl(optsH().replace(`value="${l.sel}"`,`value="${l.sel}" selected`))}</select></label><label>Cantidad<span class="row" style="margin:2px 0 0;flex-wrap:nowrap"><button type="button" onclick="lc(${i},'q',${l.q-1})">−</button><input type="number" min="1" value="${l.q}" style="text-align:center" onchange="lc(${i},'q',this.value)"><button type="button" onclick="lc(${i},'q',${l.q+1})">+</button></span></label><label>Precio por unidad ($)<input type="number" value="${l.u}" onchange="lc(${i},'u',this.value)"></label><label>Subtotal ($)<input type="number" value="${(+l.u||0)*l.q||''}" onchange="lc(${i},'t',this.value)"></label>${String(l.sel).startsWith('T:')?`<label>Tipo de decoración<input list="dcl" value="${esc(l.dec||'')}" placeholder="Ej: frutillas, drip, flores…" onchange="lc(${i},'dec',this.value)"></label>`:''}<span class="row" style="margin:0"><button type="button" onclick="ld(${i})">⧉ Duplicar</button>${ln.length>1?`<button type="button" onclick="lr(${i})">✕ Quitar</button>`:''}</span></div></div>`).join('')+`<div class="row"><button type="button" onclick="la()">+ Agregar otro producto</button><b id="tt">${ttxt()}</b></div>`;
+const envNow=()=>{const m=$('#mod'),e=$('#env');return m&&e&&m.value=='Delivery'?Math.max(0,+e.value||0):0};
+const envV=envNow;
+const ttxt=()=>{const e=envNow();return 'Total del pedido: '+fm(ltot()+e)+(e?' (incluye envío '+fm(e)+')':'')};
+const tt2=()=>{const e=$('#tt');if(e)e.textContent=ttxt()};
+const envT=()=>{const d=$('#mod').value=='Delivery',l=$('#envl');if(l)l.style.display=d?'':'none';if(!d&&$('#env'))$('#env').value=0;tt2()};
+const rl=()=>{$('#ln').innerHTML=lhtml()};
+const lc=(i,k,v)=>{const l=ln[i];if(k=='q')l.q=Math.max(1,Math.round(+v)||1);else if(k=='u')l.u=v;else if(k=='t')l.u=l.q?Math.round((+v||0)/l.q*100)/100:v;else if(k=='dec')l.dec=v;else{l[k]=v;l.u=sug(v);if(!String(v).startsWith('T:'))l.dec=''}rl()};
+const la=()=>{ln.push({sel:'',q:1,u:'',t:''});rl()};const lr=i=>{ln.splice(i,1);rl()};const ld=i=>{ln.splice(i+1,0,{...ln[i]});rl()};
+const usoL=L=>{const u={};L.forEach(x=>Object.entries(uso(x.k,x.q/Yn(x.k))).forEach(([c,a])=>u[c]=(u[c]||0)+a));return u};
+function nuevo(){const E=EDIT!=null?S.orders[EDIT]:null,v=(k,d='')=>esc(E&&E[k]!=null?E[k]:d),dp=E?(E.dir||'').split(' · '):[],ds=i=>esc(dp[i]||''),sl=(a,b)=>a==b?' selected':'';
+return (E?`<div class="c wa" id="eb" style="margin-bottom:8px"><b>✏ Editando el pedido de ${esc(E.cli)}</b> (registrado el ${fD(E.d)}). Cambiá lo que necesites y tocá “Guardar cambios”. Si se había descontado stock, se devuelve y se vuelve a descontar con los datos nuevos. <button onclick="cancelEdit()">Cancelar edición</button></div>`:'')+`<datalist id="dcl"><option value="Lisa / sin decoración"><option value="Frutas de estación"><option value="Frutillas"><option value="Chantilly"><option value="Dulce de leche y merengue"><option value="Drip"><option value="Flores"><option value="Personalizada (ver observaciones)"></datalist><datalist id="dl">${allCli().map(c=>`<option value="${esc(c[0])}">`).join('')}</datalist><div class="g"><label>Cliente<input id="cli" list="dl" value="${v('cli')}" oninput="fill();sg()"></label><label>Teléfono<input id="tel" value="${v('tel')}" oninput="sg()"></label></div><div id="sg"></div>
+<h2>Productos del pedido</h2><p class="mu">Podés pedir varias unidades de un producto (ej. 2 tortas) y sumar otros productos al mismo pedido (ej. una galleta Oreo y una torta María Luisa de 20 porciones). El precio por unidad se completa con el precio actual y lo podés cambiar.</p><div id="ln">${lhtml()}</div>
+<h2>Pago y entrega</h2><div class="g"><label>Seña ($)<input id="sen" type="number" value="${v('sen',0)}"></label>
+<label>Forma de pago<select id="fp"><option${sl(v('fp'),'Efectivo')}>Efectivo</option><option${sl(v('fp'),'Transferencia')}>Transferencia</option><option${sl(v('fp'),'Tarjeta')}>Tarjeta</option></select></label><label>Fecha entrega o retiro<input id="fe" type="date" value="${v('e')}"></label>
+<label>Hora<input id="ho" type="time" value="${v('h')}"></label><label>Entrega<select id="mod" onchange="envT()"><option${sl(v('mod'),'Delivery')}>Delivery</option><option${sl(v('mod'),'Retiro')}>Retiro</option></select></label><label id="envl" style="${E&&E.mod=='Retiro'?'display:none':''}">Costo de envío ($)<input id="env" type="number" min="0" value="${v('env',0)}" oninput="tt2()"></label>
+<label>Calle<input id="ca" value="${ds(0)}"></label><label>Número<input id="nu" value="${ds(1)}"></label><label>Zona / barrio<input id="zo" value="${ds(2)}"></label><label>Referencias<input id="re" value="${ds(3)}"></label><label>Observaciones para el cadete<input id="ob" value="${v('obs')}" placeholder="Ej: tocar timbre, llevar cambio"></label></div>
+<div class="row"><label style="display:flex;gap:6px;align-items:center;font-size:13px;color:var(--tx)"><input type="checkbox" id="ds" checked style="width:auto"> Descontar del stock los ingredientes de las recetas</label></div><div class="row"><button class="pri" id="bg" onclick="ped()">${E?'Guardar cambios':'Registrar pedido'}</button></div><div id="res"></div>`}
+function fill(){const v=$('#cli').value,c=CLI().find(x=>x.n==v)||{tel:(D.CL.find(x=>x[0]==v)||[])[1]};if(c&&c.tel)$('#tel').value=c.tel}
+function ped(){const g=i=>$('#'+i).value.trim();
+const L=ln.filter(l=>l.sel).map(l=>{const isT=l.sel.startsWith('T:'),pk=l.sel.slice(2),k=isT?pk:pk.toUpperCase(),n=isT?+(k.match(/\((\d+)\)/)||[])[1]:0;return{p:isT?(/BIZ/.test(k)?'Torta Bizcochuelo':'Torta María Luisa'):pk,n,q:+l.q||1,t:(+l.u||0)*(+l.q||1),k,dec:isT?String(l.dec||'').trim():''}});
+let cli=g('cli');const tp=L.reduce((s,x)=>s+x.t,0),env=envV(),t=tp+env,sen=+g('sen')||0,fe=g('fe');
+const falta=[];if(!cli)falta.push('cliente');if(!g('tel'))falta.push('teléfono');if(!L.length)falta.push('al menos un producto');else if(L.some(x=>!x.t))falta.push('el subtotal de cada producto');if(!fe)falta.push('fecha de entrega');if(!g('ho'))falta.push('hora');
+if(g('mod')=='Delivery'&&(!g('ca')||!g('nu')||!g('zo')))falta.push('dirección completa (calle, número y barrio)');
+if(sen<0||sen>t)falta.push('una seña entre $0 y el total del pedido (no puede quedar saldo a favor)');
+if(falta.length){$('#res').innerHTML=`<div class="c wa"><b>Faltan datos</b>${falta.join(', ')}. Completalos antes de cerrar el registro.</div>`;return}
+if(EDIT==null){const sg0=JSON.stringify(L.map(x=>[x.p,x.n,x.q,x.t]));if(S.orders.some(o=>o.cli==cli&&o.e==fe&&(o.h||'')==g('ho')&&o.t==t&&JSON.stringify((o.items||[]).map(x=>[x.p,x.n,x.q,x.t]))==sg0)&&!confirm('Ya hay un pedido IGUAL cargado para este cliente, fecha y hora. ¿Registrarlo igual (duplicado)?'))return}if((EDIT==null||S.orders[EDIT].e!=fe)&&fe<iso(TODAY)&&!confirm('La fecha de entrega ('+fD(fe)+') ya pasó. ¿Es correcta?'))return;cli=resolveCli(cli,g('tel'));const c=CLI().find(x=>x.n==cli);const hist=(c?c.c:0)+(EDIT!=null?0:1);
+const v=L.reduce((s,x)=>s+(vc(x.p,x.n)||0)*x.q,0),fl=L.map(x=>fc(x.p,x.n)),fcst=fl.every(x=>x!=null)?L.reduce((s,x,i)=>s+fl[i]*x.q,0):null,mgv=(tp-v)/tp*100;const dd=days(iso(TODAY),fe);
+const cr=[['Entrega en ≤3 días',dd<=3],['Cliente recurrente (>2 compras)',(c?c.c:0)>2],['Margen >60%',mgv>60],['20+ porciones o unidades',L.some(x=>(x.n||x.q)>=20)],['Seña confirmada',sen>0]];const nc=cr.filter(x=>x[1]).length;
+const items=L.map(x=>({p:x.p,n:x.n,q:x.q,t:x.t,dec:x.dec||undefined}));
+const o={d:iso(TODAY),cli,tel:g('tel'),p:items.length>1?'Varios productos':items[0].p,n:items.length>1?0:items[0].n,q:items.reduce((s,x)=>s+x.q,0),t,a:t-sen,e:fe,h:g('ho'),dir:[g('ca'),g('nu'),g('zo'),g('re')].join(' · '),fp:g('fp'),sen,items,mod:g('mod'),obs:g('ob'),env:env||undefined};const wasEdit=EDIT!=null;if(wasEdit)Object.entries(S.orders[EDIT].desc||{}).forEach(([c,a])=>{const s=S.st[c];if(s&&s.s!=null)s.s=Math.round((s.s+a)*100)/100});const desc={},ap=[];if($('#ds').checked)Object.entries(usoL(L)).forEach(([c,a])=>{const s=S.st[c];if(s&&s.s!=null){s.s=Math.round((s.s-a)*100)/100;desc[c]=a;ap.push([c,a,s.s,s.m])}else ap.push([c,a,null])});
+o.desc=desc;if(wasEdit){const old=S.orders[EDIT];o.d=old.d;o.id=old.id||Date.now();o.uid=old.uid;o.ck=old.ck;o.mh=old.mh;o.estado=old.estado;o.pd=old.pd;o.num=old.num;if(old.done&&old.t==o.t){o.done=true;o.dd=old.dd}}else{o.id=Date.now();if(typeof CLOUD!='undefined')o.ck=CLOUD.uuid()}o._sync=false;if(S.nt)delete S.nt[String(o.id)];const ixs=wasEdit?EDIT:S.orders.length;if(wasEdit)S.orders[EDIT]=o;else S.orders.push(o);EDIT=null;save();ln=[{sel:'',q:1,u:''}];rl();
+['cli','tel','fe','ho','ca','nu','zo','re','ob'].forEach(i=>$('#'+i).value='');$('#sen').value=0;$('#env').value=0;tt2();$('#bg').textContent='Registrar pedido';$('#sg').innerHTML='';const eb=$('#eb');if(eb)eb.remove();
+const stk=ap.length?`<h2>Ingredientes descontados</h2>`+tbl(['Insumo','Usado','Stock restante'],ap.map(([c,a,r,m])=>[IM[c].n,fq(c,a),r==null?'<span class="wa">sin stock cargado (no se descontó)</span>':r<0?`<span class="er">${fq(c,r)} · falta stock</span>`:m!=null&&r<=m?`<span class="wa">${fq(c,r)} · en el mínimo o menos, reponer</span>`:fq(c,r)]),[1]):'';
+$('#res').innerHTML=`<div class="c"><b>${wasEdit?'Pedido actualizado':'Pedido registrado'}: ${esc(cli)}</b><div class="row"><button class="pri" onclick="pdfPed(${ixs})">⬇ Descargar PDF para el cadete</button> <button onclick="wapp(${ixs})">💬 Enviar por WhatsApp al cliente</button></div><p>${L.map(x=>`${x.q} × ${esc(x.n?x.p+' ('+x.n+' porciones)':x.p)}${x.dec?' · decoración: '+esc(x.dec):''} (${fm(x.t)})`).join(' + ')}<br>${env?'Envío '+fm(env)+' · ':''}Total ${fm(t)} · seña ${fm(sen)} (${o.fp}) · adeuda <b>${fm(t-sen)}</b><br>Entrega: ${esc(o.dir||'retiro')} · ${esc(fe)} ${esc(o.h)} (en ${Math.round(dd)} días)</p>
+<p>Prioridad: <b class="${nc>=2?'er':''}">${nc>=2?'ALTA':'NORMAL'}</b> (${nc}/5) — ${cr.map(x=>(x[1]?'✔ ':'✘ ')+x[0]).join(' · ')}</p>
+<p>Costo variable ${fm(v)} · margen de contribución ${fm(tp-v)} (${pc(mgv)})${fcst!=null?` · costo total real ${fm(fcst)} → <span class="${tp<fcst?'er':'ok'}">${fm(tp-fcst)}</span>`:''}</p>
+<p>Cliente: ${hist>2?'<span class="tg">RECURRENTE</span>':'NUEVO · compra n.º '+hist}</p>${stk}</div>`}
+const cs=(a,i,j,v)=>{cfg()[a][i][j]=+v;save();calc();go()};
+function cfijos(){const c=cfg(),k=cfk();const inp=(a,i,j)=>`<input type="number" step="any" value="${c[a][i][j]}" onchange="cs('${a}',${i},${j},this.value)">`;
+return `<p class="mu">Mano de obra de tu hoja original ($1.600 por hora) y costos fijos de la hoja “Nuevos”. Editá cualquier celda y se recalculan costos y márgenes, igual que en Excel. Se guarda en este navegador.</p>
+<div class="row"><button onclick="if(confirm('¿Volver a los valores iniciales (mano de obra original y fijos actuales)?')){delete S.cf;save();calc();go()}">Restaurar valores iniciales</button><button onclick="if(confirm('¿Cargar mano de obra y fijos de la hoja Nuevos ($8.700 por hora)?')){S.cf=JSON.parse(JSON.stringify(CFN));S.cfv=2;save();calc();go()}">Cargar todo de la hoja “Nuevos”</button><button onclick="if(confirm('¿Cargar mano de obra y fijos de la hoja original?')){S.cf=JSON.parse(JSON.stringify(CF1));S.cfv=2;save();calc();go()}">Cargar todo de la hoja original</button></div><p class="mu">Con estos valores, cada hora asignada a un producto carga ${fm(k.K/k.G)} de mano de obra indirecta y ${fm(k.FT/k.G)} de costos fijos, además del valor hora de cada persona.</p>
+<h2>Costos fijos mensuales</h2>`+tbl(['Costo fijo','Monto mensual','% al negocio (0–1)','Costo asignado'],c.FX.map((f,i)=>[f[0],inp('FX',i,1),inp('FX',i,2),fm(f[1]*f[2])]).concat([['<b>TOTAL</b>','','',`<b>${fm(k.FT)}</b>`]]),[1,2,3])
++`<h2>Mano de obra</h2>`+tbl(['Persona','Rol','Horas mensuales','Valor hora','Costo mensual','% a producto (0–1)','Horas directas','Costo producto','Costo otros'],c.MO.map((m,i)=>[m[0],m[1],inp('MO',i,2),inp('MO',i,3),fm(m[2]*m[3]),inp('MO',i,4),(m[2]*m[4]).toFixed(1),fm(m[2]*m[3]*m[4]),fm(m[2]*m[3]*(1-m[4]))]),[2,3,4,5,6,7,8])
++`<h2>Horas por producto (producción · atención · administración · marketing)</h2>`+tbl(['Producto','Prod.','Atención','Admin.','Marketing','MO directa','MO indirecta','Costos fijos'],c.HR.map((h,i)=>{const x=cfp(h);return [h[0],inp('HR',i,1),inp('HR',i,2),inp('HR',i,3),inp('HR',i,4),fm(x.mod),fm(x.moi),fm(x.fx)]}),[1,2,3,4,5,6,7])}
+const loadX=()=>typeof XLSX!='undefined'?Promise.resolve():new Promise((ok,ko)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';e.integrity='sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA==';e.crossOrigin='anonymous';e.onload=ok;e.onerror=()=>ko(new Error('sin conexión'));document.head.appendChild(e)});
+function exp(){if(typeof XLSX=='undefined'){loadX().then(exp).catch(()=>alert('Para exportar a Excel hace falta conexión a internet (se descarga la librería). Probá de nuevo conectado, o usá el respaldo JSON.'));return}
+const wb=XLSX.utils.book_new(),add=(n,a)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),n);const C=D.CL,c=cfg(),dh=iso(TODAY);
+add('Pedidos',[['Fecha','Cliente','Teléfono','Producto','Porciones','Cantidad','Total','Adeuda','Fecha entrega','Válido','Origen','Completado']].concat(ORD().map(o=>[o.d,o.nuevo?o.cli:(C[o.ci]||['',''])[0],o.nuevo?o.tel:(C[o.ci]||['',''])[1],ptxt(o),o.n,itemsOf(o).reduce((s,i)=>s+i.q,0),o.t,o.a||0,o.e||'',o.ok?'SI':'NO',o.nuevo?'App':'Excel',o.done?'SI':'NO'])));
+add('Pedidos nuevos',[['Fecha registro','Cliente','Teléfono','Producto','Porciones','Cantidad','Total','Adeuda','Fecha entrega','Hora','Dirección','Forma de pago','Seña','Stock descontado','Detalle de productos','Completado','Modalidad','Observaciones','Costo de envío']].concat(S.orders.map(o=>[o.d,o.cli,o.tel||'',o.p,o.n,o.q,o.t,o.a,o.e,o.h||'',o.dir||'',o.fp||'',o.sen||0,JSON.stringify(o.desc||{}),JSON.stringify(o.items||null),o.done?'SI':'',o.mod||'',o.obs||'',o.env||0])));
+add('Compras',[['Fecha','Código','Insumo','Presentaciones','Cantidad sumada (unidad de uso)']].concat((S.cp||[]).filter(x=>IM[x.c]).map(x=>[x.d,x.c,IM[x.c].n,x.n,x.a])));
+add('Estado pedidos',[['Fila del pedido en el Excel original','Completado']].concat(Object.entries(S.dn||{}).map(([k,v])=>[+k,v?'SI':'NO'])));
+add('Clientes',[['Cliente','Teléfono','Tipo','Compras','Frecuencia (días)','Última compra','Total facturado']].concat(CLI().map(x=>[x.n,x.tel||'',x.c>2?'RECURRENTE':'NUEVO',x.c,x.fr?Math.round(x.fr):'',x.u||'',x.t])));
+add('Insumos',[['Código','Insumo','Unidad compra','Cantidad compra','Precio compra','Costo por unidad de uso','Proveedor','Última actualización','Stock','Mínimo','Unidad de stock y mínimo']].concat(INS.map(i=>{const s=S.st[i.c]||{};return [i.c,i.n,i.u,i.q,S.px[i.c]??i.p,cu(i.c),i.pv,(S.fd&&S.fd[i.c])||i.f,s.s??'',s.m??'',i.uu]})));
+add('Costos fijos',[['Costo fijo','Monto mensual','% al negocio']].concat(c.FX));
+add('Mano de obra',[['Persona','Rol','Horas mensuales','Valor hora','% a producto']].concat(c.MO));
+add('Horas producto',[['Producto','Producción','Atención','Administración','Marketing','MO directa','MO indirecta','Costos fijos']].concat(c.HR.map(h=>{const x=cfp(h);return h.concat([x.mod,x.moi,x.fx])})));
+add('Recetas y costos',[['Producto','Insumos','Mano de obra','Costos fijos','Costo total','Precio actual','Margen %','Precio nuevo','Unidades por tanda']].concat(D.PROD.map(p=>{const P=PR[p[0].toUpperCase()],r=rc(p[0].toUpperCase()),kk=p[0].toUpperCase(),ins=r??p[1]*Y0(kk)/Yn(kk),tot=ins+P.mo+P.fx;return [p[0],ins,P.mo,P.fx,tot,P.pv,(P.pv-tot)/P.pv*100,P.np,Yn(kk)]})));
+{const M=mens();add('Facturación por mes',[['Mes','Pedidos','Facturación','Ticket promedio','Insumos + empaque','Ganancia s/ insumos','Resultado tras MO y fijos','A cobrar']].concat(M.ms.map(m=>{const s=M.by[m];return [m,s.n,s.F,s.n?s.F/s.n:0,s.V,s.Fv-s.V,s.Fc-s.Cc,s.pend]})))}
+XLSX.writeFile(wb,'Dolcethel_respaldo_'+dh+'.xlsx')}
+function imp(f){if(!f)return;if(typeof CLOUD!='undefined'){alert('En la versión en la nube no se restaura desde un archivo (pisaría lo que cargaron los demás). Pedilo y lo hacemos con cuidado.');return}if(typeof XLSX=='undefined'){loadX().then(()=>imp(f)).catch(()=>alert('Para importar Excel hace falta conexión a internet. Probá de nuevo conectado, o usá el respaldo JSON.'));return}
+const r=new FileReader();r.onload=e=>{try{const wb=XLSX.read(e.target.result,{type:'array'});const rows=n=>{if(!wb.Sheets[n])throw new Error('Falta la hoja "'+n+'"');return XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''}).slice(1)};
+const R=wb.Sheets['Recetas y costos']?rows('Recetas y costos'):[],I=rows('Insumos'),F=rows('Costos fijos'),M=rows('Mano de obra'),H=rows('Horas producto'),P=rows('Pedidos nuevos');
+if(F.length<1||M.length!=4||H.length!=CF0.HR.length)throw new Error('Las hojas de costos no tienen el formato esperado');
+if(!confirm('Esto reemplaza los precios, stock, costos y pedidos nuevos de esta app por los del respaldo. ¿Continuar?'))return;
+const px={},st={},fd={};I.forEach(x=>{const i=IM[x[0]];if(!i)return;if(+x[4]!==i.p)px[x[0]]=+x[4];st[x[0]]={s:x[8]===''?null:+x[8],m:x[9]===''?null:+x[9]};if(x[7]&&String(x[7])!==i.f)fd[x[0]]=String(x[7])});
+const pp={},yl={};R.forEach(x=>{const q=D.PROD.find(z=>z[0]==x[0]);if(q&&+x[5]&&+x[5]!==q[6])pp[q[0].toUpperCase()]=+x[5];if(q&&Y0(q[0].toUpperCase())>1&&+x[8]>=1&&+x[8]!==Y0(q[0].toUpperCase()))yl[q[0].toUpperCase()]=+x[8]});
+const cp=wb.Sheets['Compras']?rows('Compras').filter(x=>x[1]&&IM[x[1]]).map(x=>({d:String(x[0]),c:x[1],n:+x[3],a:+x[4]})):[],dn={};if(wb.Sheets['Estado pedidos'])rows('Estado pedidos').forEach(x=>{if(x[0]!=='')dn[+x[0]]=x[1]==='SI'});
+try{localStorage.setItem('dolce_v1_antes_de_importar',JSON.stringify(S))}catch(_){}S={px,st,fd,pp,yl,cp,dn,um:S.um,nt:S.nt,su:S.su,cf:{FX:F.map(x=>[x[0],+x[1],+x[2]]),MO:M.map(x=>[x[0],x[1],+x[2],+x[3],+x[4]]),HR:H.map(x=>[x[0],+x[1],+x[2],+x[3],+x[4]])},orders:P.filter(x=>x[1]).map(x=>({d:String(x[0]),cli:x[1],tel:x[2],p:x[3],n:+x[4],q:+x[5],t:+x[6],a:+x[7],e:String(x[8]),h:x[9],dir:x[10],fp:x[11],sen:+x[12],done:x[15]==='SI',mod:x[16]||undefined,obs:x[17]||undefined,env:+x[18]||undefined,desc:(()=>{try{return JSON.parse(x[13]||'{}')}catch(e){return{}}})(),items:(()=>{try{return JSON.parse(x[14])||undefined}catch(e){return undefined}})()})).map((o,k)=>(o.id=Date.now()+k,o))};
+save();calc();go();alert('Respaldo importado correctamente.')}catch(err){alert('No se pudo importar: '+err.message)}};r.readAsArrayBuffer(f)}
+const expJ=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'dolcethel',v:1,fecha:new Date().toISOString(),S},null,1)],{type:'application/json'}));a.download='Dolcethel_respaldo_'+iso(TODAY)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+const impJ=f=>{if(!f)return;if(typeof CLOUD!='undefined'){alert('En la versión en la nube no se restaura desde un archivo (pisaría lo que cargaron los demás). Pedilo y lo hacemos con cuidado.');return}const r=new FileReader();r.onload=e=>{try{const j=JSON.parse(e.target.result);if(!j||j.app!='dolcethel'||!j.S||typeof j.S!='object')throw new Error('no es un respaldo de Dolcethel');if(!confirm('Esto reemplaza TODOS los datos cargados en esta app por los del respaldo. ¿Continuar?'))return;try{localStorage.setItem('dolce_v1_antes_de_importar',JSON.stringify(S))}catch(_){}S=Object.assign({px:{},st:{},orders:[]},j.S);save();calc();go();alert('Respaldo restaurado.')}catch(err){alert('No se pudo restaurar: '+err.message)}};r.readAsText(f)};
+function go(){TODAY=new Date();nav();const f=[resumen,insumos,lista,recetas,clientes,pedidos,semana,nuevo,cfijos][tab];$('#v').innerHTML=f();alertas();if(tab==4)fl();if(tab==5)pf();if(tab==7)tt2()}
+CLOUD.iniciar();setInterval(()=>{const h0=iso(TODAY);TODAY=new Date();if(iso(TODAY)!=h0&&tab!=7)go();else{alertas();nav()}},60000);setTimeout(()=>loadX().catch(()=>{}),4000);
+</script></body></html>
