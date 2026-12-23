@@ -1,0 +1,11 @@
+"$schema" = "./node_modules/wrangler/config-schema.json"
+name = "dolcethel-pedidos"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-23"
+compatibility_flags = [ "nodejs_compat" ]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dolcethel"
+database_id = "08e2a257-f575-4fb0-b9c4-5dcdbf4c67f8"
+migrations_dir = "migrations"

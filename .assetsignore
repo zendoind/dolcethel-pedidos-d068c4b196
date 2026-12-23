@@ -1,0 +1,16 @@
+functions
+functions/**
+migrations
+migrations/**
+tests
+tests/**
+node_modules
+node_modules/**
+.wrangler
+.wrangler/**
+package.json
+package-lock.json
+wrangler.toml
+.gitignore
+.assetsignore
+README.md
