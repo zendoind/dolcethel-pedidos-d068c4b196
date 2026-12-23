@@ -1,0 +1,16 @@
+{
+  "name": "dolcethel-pedidos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev . --port 8788",
+    "db:local": "wrangler d1 execute dolcethel --local --file=./migrations/0001_schema.sql",
+    "test": "node --test --test-force-exit tests/api.test.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3"
+  },
+  "devDependencies": {
+    "wrangler": "^4.54.0"
+  }
+}

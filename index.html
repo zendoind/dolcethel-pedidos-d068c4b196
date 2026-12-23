@@ -24,11 +24,9 @@ h1{font-size:20px}.c{border-radius:14px;border-color:transparent;box-shadow:0 1p
 input:focus,select:focus,textarea:focus{outline:2px solid var(--pk);border-color:var(--ac)}
 </style></head><body>
 <h1>🍰 Dolcethel · ERP interno</h1><div id="nubeEst" style="font-size:12px;margin:-4px 0 6px"></div><nav id="nav"></nav><input type="file" id="fi" accept=".xlsx" hidden onchange="imp(this.files[0]);this.value=''"><div id="al"></div><div id="v"></div><input type="file" id="fj" accept=".json" hidden onchange="impJ(this.files[0]);this.value=''"><div class="row" id="bk" style="margin-top:14px"><span class="mu">Respaldo:</span><button onclick="expJ()">⬇ Respaldo (JSON)</button><button onclick="document.getElementById('fj').click()">⬆ Restaurar (JSON)</button><button onclick="exp()">⬇ Respaldo (Excel)</button><button onclick="document.getElementById('fi').click()">⬆ Restaurar (Excel)</button></div>
-<script>window.DOLCE_NUBE={"url": "https://uybnnwfoylhvvhjdpvas.supabase.co", "key": "sb_publishable_9FT3YXzedbbdo5Nzl-XK1g_gQWFtR7V"};</script>
 <script>
-/* ===== Dolcethel · capa de nube (Supabase vía funciones con código de acceso) ===== */
+/* ===== Dolcethel · capa de nube (Cloudflare Pages Functions + D1, código de acceso) ===== */
 const CLOUD = (() => {
-  const CFG = window.DOLCE_NUBE;                // {url, key}  (clave publicable: es pública por diseño)
   const KEYS = ['px', 'st', 'fd', 'pp', 'yl', 'cf', 'cfv', 'cp', 'um'];   // ajustes compartidos
   const SUB = ['px', 'st', 'fd', 'pp', 'yl'];                             // se guardan entrada por entrada
   const CERR = ['perdido', 'devuelto', 'no_retiro', 'potencial'];
@@ -42,7 +40,7 @@ const CLOUD = (() => {
   const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = crypto.getRandomValues(new Uint8Array(1))[0] & 15; return (c == 'x' ? r : (r & 3 | 8)).toString(16) }));
 
   async function rpc(fn, args) {
-    const r = await fetch(CFG.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: CFG.key, Authorization: 'Bearer ' + CFG.key, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+    const r = await fetch('/api/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
     const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null } catch (e) { }
     if (!r.ok) { const e = new Error((j && j.message) || ('Error ' + r.status)); e.code = j && j.code; throw e }
     return j;
